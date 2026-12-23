@@ -2,50 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Animora Voice — AI Voice Studio</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090a12;color:#f5f5fa;font-family:Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
-header{height:70px;border-bottom:1px solid #242536;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#0b0c15;z-index:5}
-.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#9c7bff}
-.badge{font-size:11px;background:#211b38;color:#c3aaff;padding:6px 10px;border-radius:20px}
-main{max-width:1200px;margin:45px auto;padding:0 20px}
-.heading{margin-bottom:30px}
-.heading h1{font-size:34px;letter-spacing:-1.5px}
-.heading p{color:#9293a8;margin-top:9px;font-size:14px}
-.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
-.card{background:#11121e;border:1px solid #27283a;border-radius:17px;padding:24px;margin-bottom:20px}
-.card h2{font-size:17px;margin-bottom:20px}
-.label{font-size:12px;color:#a9aabd;margin-bottom:10px;display:block}
-textarea{width:100%;height:190px;background:#0b0c16;color:white;border:1px solid #303147;border-radius:11px;padding:17px;font-size:15px;line-height:1.6;resize:vertical;outline:none}
-textarea:focus,select:focus{border-color:#9475ff}
-.meta{display:flex;justify-content:space-between;color:#777990;font-size:11px;margin-top:10px}
-select{width:100%;padding:13px;background:#0b0c16;color:#eee;border:1px solid #303147;border-radius:9px;font-size:13px;outline:none}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{margin-bottom:19px}
-.voice{display:flex;align-items:center;justify-content:space-between;background:#191a2a;border:1px solid #34334e;padding:15px;border-radius:11px;margin-bottom:10px;cursor:pointer}
-.voice.active{border-color:#987aff;background:#201b36}
+body{background:#090a12;color:#f5f5fa;font-family:Arial,sans-serif}
+header{height:70px;border-bottom:1px solid #27283a;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#0b0c15}
+.logo{font-size:24px;font-weight:800}.logo span{color:#a181ff}
+.badge{background:#211b38;color:#c5b2ff;padding:8px 12px;border-radius:20px;font-size:11px}
+main{max-width:1150px;margin:45px auto;padding:0 20px}
+h1{font-size:34px;letter-spacing:-1px}
+.subtitle{color:#9697aa;margin:10px 0 30px;font-size:14px}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+.card{background:#12131f;border:1px solid #292a3c;border-radius:16px;padding:23px;margin-bottom:20px}
+h2{font-size:17px;margin-bottom:20px}
+label{display:block;color:#aaaabd;font-size:12px;margin-bottom:10px}
+textarea,select{width:100%;background:#0b0c16;color:white;border:1px solid #34354a;border-radius:10px;padding:14px;font-size:14px;outline:none}
+textarea{height:180px;resize:vertical;line-height:1.6}
+select{padding:13px}
+textarea:focus,select:focus{border-color:#997bff}
+.meta{display:flex;justify-content:space-between;color:#85869a;font-size:11px;margin-top:10px}
+.voice{display:flex;justify-content:space-between;align-items:center;padding:15px;background:#1a1b2a;border:1px solid #34354a;border-radius:11px;margin-bottom:10px;cursor:pointer}
+.voice.active{border-color:#a080ff;background:#211c38}
 .voice strong{font-size:13px}
-.voice small{display:block;color:#9293a8;margin-top:5px;font-size:11px}
-.voice button{background:#29243f;color:#c6b5ff;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer}
-input[type=range]{width:100%;accent-color:#9b7aff}
-.rangehead{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}
-.generate{width:100%;padding:16px;background:linear-gradient(110deg,#7955ed,#ae70f8);border:0;border-radius:11px;color:white;font-weight:750;font-size:15px;cursor:pointer;margin-top:15px}
-.generate:active{transform:scale(.99)}
-.result{border:1px dashed #3b3b54;border-radius:12px;padding:25px;text-align:center;color:#9293a8}
-.result .icon{font-size:30px;margin-bottom:10px}
-.result p{font-size:12px;line-height:1.6}
-.notice{font-size:11px;color:#9c91ba;line-height:1.6;margin-top:14px}
-footer{text-align:center;color:#66677d;font-size:11px;padding:35px}
-@media(max-width:750px){
-.layout{grid-template-columns:1fr}
-.heading h1{font-size:29px}
-main{margin-top:30px}
-.card{padding:19px}
-header{padding:0 18px}
-}
+.voice small{display:block;color:#999aaf;margin-top:5px;font-size:11px}
+.voice input{accent-color:#a080ff}
+.generate{width:100%;padding:16px;background:linear-gradient(110deg,#7854ed,#ae72f7);border:0;border-radius:11px;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin-top:12px}
+.generate:disabled{opacity:.55;cursor:wait}
+.result{background:#0b0c16;border:1px dashed #41415b;border-radius:12px;padding:22px;text-align:center}
+.result p{color:#999aaf;font-size:12px;line-height:1.6;margin-top:10px}
+audio{width:100%;margin-top:18px}
+.download{display:block;background:#27213d;color:#d1c2ff;padding:13px;border-radius:9px;text-decoration:none;margin-top:14px;font-size:13px}
+.hidden{display:none}
+.status{font-size:12px;color:#bdaaff;margin-top:14px;line-height:1.5;overflow-wrap:anywhere}
+.note{color:#85869a;font-size:11px;line-height:1.6;margin-top:15px}
+footer{text-align:center;color:#77788b;padding:35px;font-size:11px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}main{margin-top:30px}h1{font-size:29px}.card{padding:18px}}
 </style>
 </head>
 <body>
@@ -56,171 +48,193 @@ header{padding:0 18px}
 </header>
 
 <main>
- <div class="heading">
-  <h1>Bring your words to life.</h1>
-  <p>Create natural-sounding voiceovers with Animora Voice.</p>
- </div>
+ <h1>Bring your words to life.</h1>
+ <p class="subtitle">Create natural AI voiceovers with Animora Voice.</p>
 
  <div class="layout">
   <section>
    <div class="card">
     <h2>🎙️ Text to Speech</h2>
-    <label class="label">YOUR SCRIPT</label>
-    <textarea id="script" maxlength="5000" placeholder="Type or paste your script here..."></textarea>
+    <label>YOUR SCRIPT</label>
+    <textarea id="script" maxlength="3000" placeholder="Write or paste your script here..."></textarea>
     <div class="meta">
      <span id="words">0 words</span>
-     <span id="chars">0 / 5000 characters</span>
+     <span id="chars">0 / 3000</span>
     </div>
-    <div class="grid2" style="margin-top:23px">
-     <div class="field">
-      <label class="label">LANGUAGE</label>
-      <select id="language">
-       <option value="en-US">English (US)</option>
-       <option value="en-GB">English (UK)</option>
-       <option value="en-IN">English (India)</option>
-       <option value="hi-IN">Hindi</option>
-       <option value="es-ES">Spanish</option>
-       <option value="fr-FR">French</option>
-       <option value="de-DE">German</option>
-       <option value="ja-JP">Japanese</option>
-      </select>
-     </div>
-     <div class="field">
-      <label class="label">SPEECH STYLE</label>
-      <select id="style">
-       <option>Natural</option>
-       <option>Conversational</option>
-       <option>Professional</option>
-       <option>Storytelling</option>
-       <option>Energetic</option>
-       <option>Calm</option>
-      </select>
-     </div>
+
+    <div style="margin-top:23px">
+     <label>LANGUAGE</label>
+     <select id="language">
+      <option value="en-US">English (US)</option>
+      <option value="en-GB">English (UK)</option>
+     </select>
     </div>
    </div>
 
-   <div class="card">
-    <h2>🎚️ Voice Settings</h2>
-    <div class="field">
-     <div class="rangehead"><span>Speed</span><span id="speedValue">1.0x</span></div>
-     <input id="speed" type="range" min=".5" max="2" step=".1" value="1">
-    </div>
-    <div class="field">
-     <div class="rangehead"><span>Pitch</span><span id="pitchValue">1.0</span></div>
-     <input id="pitch" type="range" min=".5" max="2" step=".1" value="1">
-    </div>
-    <div class="field">
-     <div class="rangehead"><span>Volume</span><span id="volumeValue">100%</span></div>
-     <input id="volume" type="range" min="0" max="1" step=".1" value="1">
-    </div>
-   </div>
+   <button class="generate" id="generate">✨ Generate AI Voice</button>
+   <div class="status" id="status"></div>
 
-   <button class="generate" id="generate">▶ Generate Voice Preview</button>
-   <p class="notice">Preview currently uses your browser's available speech voices. Our cloud AI voice engine will be connected separately.</p>
+   <p class="note">Powered by Animora Voice AI Engine · Kokoro 82M</p>
   </section>
 
   <aside>
    <div class="card">
-    <h2>🎭 Choose a Voice</h2>
-    <div id="voices">
-     <div class="voice active" data-gender="male">
-      <div><strong>James</strong><small>Male · Deep · Narration</small></div>
-      <button type="button">▶</button>
-     </div>
-     <div class="voice" data-gender="female">
-      <div><strong>Olivia</strong><small>Female · Warm · Natural</small></div>
-      <button type="button">▶</button>
-     </div>
-     <div class="voice" data-gender="male">
-      <div><strong>Daniel</strong><small>Male · Conversational</small></div>
-      <button type="button">▶</button>
-     </div>
-     <div class="voice" data-gender="female">
-      <div><strong>Emma</strong><small>Female · Soft · Storytelling</small></div>
-      <button type="button">▶</button>
-     </div>
+    <h2>🎭 Select Your Voice</h2>
+
+    <div class="voice active" data-voice="James">
+     <div><strong>James</strong><small>Male · Deep · Narration</small></div>
+     <input type="radio" name="voice" checked>
     </div>
-    <p class="notice">These are studio voice presets. Actual AI voice identities will be added when we connect our provider.</p>
+
+    <div class="voice" data-voice="Olivia">
+     <div><strong>Olivia</strong><small>Female · Natural · Warm</small></div>
+     <input type="radio" name="voice">
+    </div>
+
+    <div class="voice" data-voice="Daniel">
+     <div><strong>Daniel</strong><small>Male · Conversational</small></div>
+     <input type="radio" name="voice">
+    </div>
+
+    <div class="voice" data-voice="Emma">
+     <div><strong>Emma</strong><small>Female · Soft · Storytelling</small></div>
+     <input type="radio" name="voice">
+    </div>
    </div>
 
    <div class="card">
-    <h2>🎧 Audio Studio</h2>
+    <h2>🎧 Your Generated Audio</h2>
     <div class="result">
-     <div class="icon">🎵</div>
-     <strong style="font-size:13px;color:#eee">Your audio will appear here</strong>
-     <p style="margin-top:9px">Write a script and generate a preview to get started.</p>
-     <div id="audioStatus" style="margin-top:12px;color:#b59aff"></div>
+     <div style="font-size:30px">🎵</div>
+     <strong style="font-size:14px">Audio Studio</strong>
+     <p id="audioMessage">Your generated voice will appear here.</p>
+
+     <audio id="player" controls class="hidden"></audio>
+     <a id="download" class="download hidden" download="animora-voice.mp3">⬇ Download MP3</a>
     </div>
-    <button class="generate" style="background:#242238" id="stop">■ Stop Preview</button>
    </div>
   </aside>
  </div>
 </main>
 
-<footer>© 2026 Animora Voice · Powered by imagination.</footer>
+<footer>© 2026 Animora Voice · AI Audio Platform</footer>
 
 <script>
-const script=document.getElementById('script');
-const words=document.getElementById('words');
-const chars=document.getElementById('chars');
-const status=document.getElementById('audioStatus');
+const API="https://animora-voice-api.vansh250903.workers.dev/v1/speech";
 
-script.addEventListener('input',()=>{
+const script=document.getElementById("script");
+const status=document.getElementById("status");
+const generate=document.getElementById("generate");
+const player=document.getElementById("player");
+const download=document.getElementById("download");
+const audioMessage=document.getElementById("audioMessage");
+
+let selectedVoice="James";
+let audioURL=null;
+
+script.addEventListener("input",()=>{
  const text=script.value.trim();
- words.textContent=(text?text.split(/\s+/).length:0)+' words';
- chars.textContent=script.value.length+' / 5000 characters';
+ document.getElementById("words").textContent=
+  (text?text.split(/\s+/).length:0)+" words";
+ document.getElementById("chars").textContent=
+  script.value.length+" / 3000";
 });
 
-['speed','pitch','volume'].forEach(id=>{
- const input=document.getElementById(id);
- input.addEventListener('input',()=>{
-  document.getElementById(id+'Value').textContent=
-   id==='speed'?input.value+'x':
-   id==='volume'?Math.round(input.value*100)+'%':input.value;
+document.querySelectorAll(".voice").forEach(item=>{
+ item.addEventListener("click",()=>{
+  document.querySelectorAll(".voice").forEach(v=>{
+   v.classList.remove("active");
+   v.querySelector("input").checked=false;
+  });
+  item.classList.add("active");
+  item.querySelector("input").checked=true;
+  selectedVoice=item.dataset.voice;
  });
 });
 
-let selected='James';
-
-document.querySelectorAll('.voice').forEach(v=>{
- v.addEventListener('click',e=>{
-  if(e.target.tagName==='BUTTON')return;
-  document.querySelectorAll('.voice').forEach(x=>x.classList.remove('active'));
-  v.classList.add('active');
-  selected=v.querySelector('strong').textContent;
- });
-});
-
-document.getElementById('generate').addEventListener('click',()=>{
+generate.addEventListener("click",async()=>{
  const text=script.value.trim();
- if(!text){alert('Please enter your script first.');return;}
- if(!('speechSynthesis' in window)){
-  status.textContent='Speech preview is not supported by this browser.';
+
+ if(!text){
+  status.textContent="Please enter your script first.";
   return;
  }
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang=document.getElementById('language').value;
- utterance.rate=Number(document.getElementById('speed').value);
- utterance.pitch=Number(document.getElementById('pitch').value);
- utterance.volume=Number(document.getElementById('volume').value);
 
- const available=speechSynthesis.getVoices();
- const gender=document.querySelector('.voice.active').dataset.gender;
- const candidates=available.filter(v=>v.lang.toLowerCase().startsWith(utterance.lang.split('-')[0].toLowerCase()));
- const preferred=candidates.find(v=>gender==='female'?/female|zira|samantha|susan|karen|moira/i.test(v.name):/male|david|daniel|alex|fred|tom/i.test(v.name));
- if(preferred)utterance.voice=preferred;
- else if(candidates.length)utterance.voice=candidates[0];
+ if(text.length>3000){
+  status.textContent="Maximum 3000 characters.";
+  return;
+ }
 
- utterance.onstart=()=>status.textContent='Playing browser voice preview…';
- utterance.onend=()=>status.textContent='Preview finished.';
- utterance.onerror=()=>status.textContent='Could not play preview.';
- speechSynthesis.speak(utterance);
-});
+ generate.disabled=true;
+ generate.textContent="⏳ Generating your voice...";
+ status.textContent="Connecting to Animora AI Engine...";
+ audioMessage.textContent="Generating your audio. Please wait.";
 
-document.getElementById('stop').addEventListener('click',()=>{
- if('speechSynthesis' in window)speechSynthesis.cancel();
- status.textContent='Preview stopped.';
+ player.classList.add("hidden");
+ download.classList.add("hidden");
+
+ if(audioURL){
+  URL.revokeObjectURL(audioURL);
+  audioURL=null;
+ }
+
+ try{
+  const response=await fetch(API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    text:text,
+    voice:selectedVoice
+   })
+  });
+
+  if(!response.ok){
+   const errorText=await response.text();
+   let message=errorText;
+
+   try{
+    const errorJSON=JSON.parse(errorText);
+    message=errorJSON.details||errorJSON.error||errorText;
+   }catch(e){}
+
+   throw new Error(message);
+  }
+
+  const contentType=response.headers.get("Content-Type")||"";
+
+  if(!contentType.includes("audio/")){
+   throw new Error("The AI provider did not return an audio file.");
+  }
+
+  const blob=await response.blob();
+
+  if(blob.size===0){
+   throw new Error("The generated audio file is empty.");
+  }
+
+  audioURL=URL.createObjectURL(blob);
+
+  player.src=audioURL;
+  player.classList.remove("hidden");
+
+  download.href=audioURL;
+  download.classList.remove("hidden");
+
+  audioMessage.textContent="Your AI voice is ready!";
+
+  status.textContent="Successfully generated using Animora AI Engine.";
+
+  player.play().catch(()=>{
+   status.textContent="Audio generated successfully. Press Play to listen.";
+  });
+
+ }catch(error){
+  status.textContent="Generation error: "+error.message;
+  audioMessage.textContent="Audio generation unsuccessful.";
+ }finally{
+  generate.disabled=false;
+  generate.textContent="✨ Generate AI Voice";
+ }
 });
 </script>
 
