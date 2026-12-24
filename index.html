@@ -1,473 +1,232 @@
-?variant="standard" title="Animora Voice V2 — Complete Website Code" id="63821"}
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
 <title>Animora Voice — AI Voice Studio</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg:#090b12;
-  --panel:#111522;
-  --panel2:#171c2c;
-  --border:#252b3c;
-  --text:#f5f6ff;
-  --muted:#929bb1;
-  --purple:#8b5cf6;
-  --pink:#ec4899;
-  --green:#39d99a;
-}
-
+:root{--bg:#090b12;--panel:#111522;--panel2:#171c2c;--border:#252b3c;--text:#f5f6ff;--muted:#929bb1;--purple:#8b5cf6;--pink:#ec4899;--green:#39d99a}
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-}
-
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#241a42 0%,var(--bg) 48%);color:var(--text);font-family:'DM Sans',sans-serif}
 button,select,textarea,input{font:inherit}
-
-header{
-  height:72px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 6%;
-  background:#0c0f18;
-}
-
-.logo{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:24px;
-  font-weight:800;
-  letter-spacing:-1px;
-}
-
-.logo span{
-  color:#a78bfa;
-}
-
-.badge{
-  font-size:11px;
-  color:#c4b5fd;
-  border:1px solid #514078;
-  background:#211a37;
-  padding:5px 9px;
-  border-radius:20px;
-  margin-left:7px;
-  vertical-align:middle;
-}
-
-.header-right{
-  color:var(--muted);
-  font-size:13px;
-}
-
-main{
-  max-width:1100px;
-  margin:45px auto;
-  padding:0 20px;
-}
-
-.hero{
-  text-align:center;
-  margin-bottom:35px;
-}
-
-.hero h1{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(34px,6vw,52px);
-  line-height:1.1;
-  margin:0 0 12px;
-  letter-spacing:-2px;
-}
-
-.gradient{
-  background:linear-gradient(90deg,#a78bfa,#f472b6);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-.hero p{
-  color:var(--muted);
-  margin:0;
-  font-size:15px;
-}
-
-.studio{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-  align-items:start;
-}
-
-.card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:23px;
-}
-
-.card h2{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:19px;
-  margin:0 0 20px;
-}
-
-.label{
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  margin:18px 0 9px;
-}
-
-textarea{
-  width:100%;
-  height:190px;
-  resize:vertical;
-  background:#0b0e18;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:15px;
-  outline:none;
-  line-height:1.6;
-}
-
-textarea:focus,select:focus{
-  border-color:var(--purple);
-}
-
-textarea::placeholder{
-  color:#687187;
-}
-
-.counter{
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:12px;
-  margin-top:8px;
-}
-
-select{
-  width:100%;
-  background:#0b0e18;
-  color:white;
-  border:1px solid var(--border);
-  padding:13px;
-  border-radius:10px;
-  outline:none;
-}
-
-.filters{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
-.speed-row{
-  display:flex;
-  justify-content:space-between;
-  font-size:13px;
-  margin-bottom:12px;
-}
-
-.speed-value{
-  color:#c4b5fd;
-  font-weight:700;
-}
-
-input[type=range]{
-  width:100%;
-  accent-color:var(--purple);
-}
-
-.voice-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:13px;
-}
-
-.voice-count{
-  font-size:12px;
-  color:var(--muted);
-}
-
-.voice-list{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  max-height:370px;
-  overflow-y:auto;
-  padding:2px 4px 2px 2px;
-}
-
-.voice{
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:12px;
-  background:#0c101b;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.voice:hover{
-  border-color:#8061cb;
-  transform:translateY(-1px);
-}
-
-.voice.selected{
-  border:1px solid #a78bfa;
-  background:#211a38;
-}
-
-.voice-name{
-  font-weight:700;
-  font-size:14px;
-}
-
-.voice-info{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:5px;
-}
-
-.voice-symbol{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:27px;
-  height:27px;
-  border-radius:8px;
-  background:#28203e;
-  margin-right:6px;
-  font-size:13px;
-}
-
-.generate{
-  width:100%;
-  border:0;
-  border-radius:12px;
-  padding:16px;
-  margin-top:22px;
-  color:white;
-  font-size:15px;
-  font-weight:800;
-  cursor:pointer;
-  background:linear-gradient(100deg,#7852e9,#c14dd6);
-  transition:.2s;
-}
-
-.generate:hover{
-  opacity:.9;
-  transform:translateY(-1px);
-}
-
-.generate:disabled{
-  opacity:.55;
-  cursor:wait;
-  transform:none;
-}
-
-.status{
-  display:none;
-  padding:12px;
-  border-radius:10px;
-  margin-top:14px;
-  font-size:13px;
-  line-height:1.5;
-}
-
-.status.loading{
-  display:block;
-  color:#c4b5fd;
-  background:#211a38;
-}
-
-.status.error{
-  display:block;
-  color:#ff9caa;
-  background:#351923;
-}
-
-.status.success{
-  display:block;
-  color:#65e5b3;
-  background:#112d26;
-}
-
-.result{
-  display:none;
-  margin-top:20px;
-  padding:17px;
-  background:#0c101b;
-  border:1px solid var(--border);
-  border-radius:13px;
-}
-
-.result h3{
-  margin:0 0 13px;
-  font-size:15px;
-}
-
-audio{
-  width:100%;
-  height:42px;
-}
-
-.download{
-  display:block;
-  text-align:center;
-  margin-top:12px;
-  padding:12px;
-  background:#28203e;
-  color:#d8caff;
-  border-radius:9px;
-  text-decoration:none;
-  font-weight:700;
-  font-size:13px;
-}
-
-.footer{
-  text-align:center;
-  color:#687187;
-  font-size:12px;
-  margin:35px 0;
-}
-
+header{min-height:72px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0c0f18}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#a78bfa}
+.badge{font-size:11px;color:#c4b5fd;border:1px solid #514078;background:#211a37;padding:5px 9px;border-radius:20px;margin-left:7px;vertical-align:middle;letter-spacing:0}
+.header-right{color:var(--muted);font-size:13px}
+main{max-width:1120px;margin:42px auto;padding:0 20px}
+.hero{text-align:center;margin-bottom:32px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0 0 12px;letter-spacing:-2px}
+.gradient{background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:0;font-size:15px}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.card{background:rgba(17,21,34,.96);border:1px solid var(--border);border-radius:18px;padding:23px;box-shadow:0 16px 45px #0002}
+.card h2{font-family:'Space Grotesk',sans-serif;font-size:19px;margin:0 0 18px}
+.label{display:block;font-size:13px;font-weight:700;margin:17px 0 9px}
+textarea{width:100%;height:175px;resize:vertical;background:#0b0e18;color:white;border:1px solid var(--border);border-radius:12px;padding:15px;outline:none;line-height:1.6}
+textarea:focus,select:focus{border-color:var(--purple)}
+textarea::placeholder{color:#687187}
+.counter{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
+select{width:100%;background:#0b0e18;color:white;border:1px solid var(--border);padding:12px;border-radius:10px;outline:none}
+.engine-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:5px 0 14px}
+.engine-btn{border:1px solid var(--border);border-radius:11px;background:#0b0e18;color:#b9c0d1;padding:13px 10px;font-weight:800;cursor:pointer}
+.engine-btn.active{border-color:#a78bfa;background:#241b3d;color:#fff;box-shadow:inset 0 0 0 1px #a78bfa}
+.engine-note{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 4px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.speed-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
+.speed-value{color:#c4b5fd;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--purple)}
+.voice-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:10px}
+.voice-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.voice-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:440px;overflow-y:auto;padding:2px 4px 2px 2px}
+.voice{border:1px solid var(--border);border-radius:12px;padding:12px;background:#0c101b;cursor:pointer;transition:.2s;min-width:0}
+.voice:hover{border-color:#8061cb;transform:translateY(-1px)}
+.voice.selected{border:1px solid #a78bfa;background:#211a38}
+.voice-name{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.voice-info{color:var(--muted);font-size:11px;margin-top:5px}
+.voice-symbol{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;background:#28203e;margin-right:6px;font-size:13px}
+.generate{width:100%;border:0;border-radius:12px;padding:16px;margin-top:21px;color:white;font-size:15px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#7852e9,#c14dd6);transition:.2s}
+.generate:hover{opacity:.9;transform:translateY(-1px)}
+.generate:disabled{opacity:.55;cursor:wait;transform:none}
+.status{display:none;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.5}
+.status.loading{display:block;color:#c4b5fd;background:#211a38}
+.status.error{display:block;color:#ff9caa;background:#351923}
+.status.success{display:block;color:#65e5b3;background:#112d26}
+.result{display:none;margin-top:20px;padding:17px;background:#0c101b;border:1px solid var(--border);border-radius:13px}
+.result h3{margin:0 0 13px;font-size:15px}
+audio{width:100%;height:42px}
+.download{display:block;text-align:center;margin-top:12px;padding:12px;background:#28203e;color:#d8caff;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px}
+.footer{text-align:center;color:#687187;font-size:12px;margin:32px 0}
+.hidden{display:none!important}
 @media(max-width:760px){
-  header{padding:0 18px}
-  main{margin:30px auto;padding:0 13px}
-  .studio{grid-template-columns:1fr}
-  .hero{margin-bottom:25px}
-  .card{padding:18px}
-  .header-right{font-size:11px}
+header{padding:0 17px}
+.header-right{font-size:11px}
+main{margin:28px auto;padding:0 13px}
+.studio{grid-template-columns:1fr}
+.hero{margin-bottom:24px}
+.card{padding:18px}
+.voice-list{max-height:360px}
+}
+@media(max-width:380px){
+.voice-list{grid-template-columns:1fr}
+.filters{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">animora<span>.</span> <span class="badge">VOICE V2</span></div>
+  <div class="logo">animora<span>.</span> <span class="badge" id="versionBadge">VOICE V3</span></div>
   <div class="header-right">AI Voice Studio</div>
 </header>
 
 <main>
+  <section class="hero">
+    <h1>Give your words a <span class="gradient">voice.</span></h1>
+    <p>Create natural AI speech with a voice that fits your story.</p>
+  </section>
 
-<section class="hero">
-  <h1>Give your words a <span class="gradient">voice.</span></h1>
-  <p>Create natural AI speech with expressive voices and multiple languages.</p>
-</section>
+  <div class="studio">
 
-<div class="studio">
+    <section class="card">
+      <h2>✍️ Create your voice</h2>
 
-<section class="card">
-  <h2>✍️ Create your voice</h2>
+      <label class="label">AI voice engine</label>
+      <div class="engine-tabs">
+        <button class="engine-btn active" id="kokoroBtn" type="button">Kokoro V2</button>
+        <button class="engine-btn" id="expressiveBtn" type="button">Expressive V3</button>
+      </div>
 
-  <label class="label" for="script">Your script</label>
-  <textarea id="script" maxlength="3000" placeholder="Type or paste anything you want your AI voice to say..."></textarea>
+      <div class="engine-note" id="engineNote">
+        Kokoro V2 · 54-voice library · Standard natural speech.
+      </div>
 
-  <div class="counter">
-    <span>Maximum 3,000 characters</span>
-    <span id="count">0 / 3000</span>
+      <label class="label" for="script">Your script</label>
+      <textarea id="script" maxlength="3000" placeholder="Type or paste anything you want your AI voice to say..."></textarea>
+
+      <div class="counter">
+        <span>Maximum 3,000 characters</span>
+        <span id="count">0 / 3000</span>
+      </div>
+
+      <div id="kokoroSettings">
+        <label class="label" for="language">Language</label>
+        <select id="language">
+          <option value="English (US)">English (US)</option>
+          <option value="English (UK)">English (UK)</option>
+          <option value="Spanish">Spanish</option>
+          <option value="French">French</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Italian">Italian</option>
+          <option value="Japanese">Japanese</option>
+          <option value="Portuguese (Brazil)">Portuguese (Brazil)</option>
+          <option value="Chinese">Chinese</option>
+        </select>
+
+        <div class="filters">
+          <div>
+            <label class="label" for="gender">Voice type</label>
+            <select id="gender">
+              <option value="All">All voices</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="label" for="voiceSearch">Voice filter</label>
+            <select id="voiceSearch">
+              <option value="All">All voices</option>
+              <option value="Popular">Popular voices</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="expressiveSettings" class="hidden">
+        <label class="label" for="emotion">Emotion & delivery</label>
+        <select id="emotion">
+          <option value="Speak naturally with clear, conversational delivery.">Natural</option>
+          <option value="Speak happily with a warm, cheerful tone.">Happy</option>
+          <option value="Speak sadly with a soft, emotional tone.">Sad</option>
+          <option value="Speak angrily with intense, forceful delivery.">Angry</option>
+          <option value="Speak with excitement and energetic enthusiasm.">Excited</option>
+          <option value="Whisper softly, creating an intimate and quiet delivery.">Whisper</option>
+          <option value="Speak slowly with suspense and a tense, mysterious atmosphere.">Suspenseful</option>
+          <option value="Speak calmly and gently, with a relaxed pace.">Calm</option>
+          <option value="Use dramatic, cinematic narration with deliberate emphasis.">Dramatic</option>
+          <option value="Sound frightened and nervous, as if reacting to danger.">Fearful</option>
+          <option value="Speak confidently with a firm, assured tone.">Confident</option>
+        </select>
+
+        <label class="label" for="delivery">Additional direction (optional)</label>
+        <textarea id="delivery" style="height:85px" maxlength="500" placeholder="Example: Deep American male narrator, slow pace, pause before the final sentence."></textarea>
+
+        <div class="engine-note">
+          Expressive generation uses the Qwen Audio 3.1 TTS Flash provider. Testing may require available provider credits.
+        </div>
+      </div>
+
+      <label class="label" for="speed">Speaking speed</label>
+      <div class="speed-row">
+        <span>Slow ← → Fast</span>
+        <span class="speed-value" id="speedValue">1.0×</span>
+      </div>
+
+      <input id="speed" type="range" min="0.7" max="1.5" step="0.1" value="1">
+
+      <button class="generate" id="generate" type="button">✦ Generate AI Voice</button>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <div class="result" id="result">
+        <h3>🎧 Your generated audio</h3>
+        <audio id="player" controls></audio>
+        <a class="download" id="download" download="animora-voice.mp3">↓ Download MP3</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="voice-top">
+        <h2 id="libraryTitle">🎙️ Voice library</h2>
+        <span class="voice-count" id="voiceCount">Loading...</span>
+      </div>
+
+      <div class="voice-list" id="voiceList">
+        <p style="color:#929bb1;font-size:13px">Loading voices...</p>
+      </div>
+    </section>
+
   </div>
 
-  <label class="label" for="language">Language</label>
-  <select id="language">
-    <option value="English (US)">English (US)</option>
-    <option value="English (UK)">English (UK)</option>
-    <option value="Spanish">Spanish</option>
-    <option value="French">French</option>
-    <option value="Hindi">Hindi</option>
-    <option value="Italian">Italian</option>
-    <option value="Japanese">Japanese</option>
-    <option value="Portuguese (Brazil)">Portuguese (Brazil)</option>
-    <option value="Chinese">Chinese</option>
-  </select>
-
-  <div class="filters">
-    <div>
-      <label class="label" for="gender">Voice type</label>
-      <select id="gender">
-        <option value="All">All voices</option>
-        <option value="Female">Female</option>
-        <option value="Male">Male</option>
-      </select>
-    </div>
-    <div>
-      <label class="label" for="voiceSearch">Search voices</label>
-      <select id="voiceSearch">
-        <option value="All">All voices</option>
-        <option value="Popular">Popular voices</option>
-      </select>
-    </div>
-  </div>
-
-  <label class="label">Speaking speed</label>
-  <div class="speed-row">
-    <span>Slow ← → Fast</span>
-    <span class="speed-value" id="speedValue">1.0×</span>
-  </div>
-  <input id="speed" type="range" min="0.7" max="1.5" step="0.1" value="1">
-
-  <button class="generate" id="generate">✦ Generate AI Voice</button>
-
-  <div class="status" id="status"></div>
-
-  <div class="result" id="result">
-    <h3>🎧 Your generated audio</h3>
-    <audio id="player" controls></audio>
-    <a class="download" id="download" download="animora-voice.mp3">↓ Download MP3</a>
-  </div>
-</section>
-
-<section class="card">
-  <div class="voice-top">
-    <h2>🎙️ Voice library</h2>
-    <span class="voice-count" id="voiceCount">Loading...</span>
-  </div>
-
-  <div class="voice-list" id="voiceList">
-    <p style="color:#929bb1;font-size:13px">Loading voices...</p>
-  </div>
-</section>
-
-</div>
-
-<div class="footer">
-  Powered by Animora Voice · AI speech generation
-</div>
-
+  <div class="footer">Powered by Animora Voice · AI speech generation</div>
 </main>
 
 <script>
-const API = "https://animora-voice-api.pixelreign.workers.dev";
+const API = "https://animora-voice-api.pixelreign.workers.dev/";
 
-const scriptInput = document.getElementById("script");
-const languageInput = document.getElementById("language");
-const genderInput = document.getElementById("gender");
-const speedInput = document.getElementById("speed");
-const speedValue = document.getElementById("speedValue");
-const voiceList = document.getElementById("voiceList");
-const voiceCount = document.getElementById("voiceCount");
-const statusBox = document.getElementById("status");
-const generateButton = document.getElementById("generate");
-const resultBox = document.getElementById("result");
-const player = document.getElementById("player");
-const download = document.getElementById("download");
+const $ = id => document.getElementById(id);
 
-let voices = [];
-let selectedVoice = null;
+const scriptInput = $("script");
+const languageInput = $("language");
+const genderInput = $("gender");
+const speedInput = $("speed");
+const speedValue = $("speedValue");
+const voiceList = $("voiceList");
+const voiceCount = $("voiceCount");
+const statusBox = $("status");
+const generateButton = $("generate");
+const resultBox = $("result");
+const player = $("player");
+const download = $("download");
+
+let engine = "kokoro";
+let kokoroVoices = [];
+let expressiveVoices = [];
+let selectedKokoro = null;
+let selectedExpressive = null;
 let audioURL = null;
 
 const popularVoices = [
@@ -481,93 +240,216 @@ const popularVoices = [
   "hm_omega"
 ];
 
+const fallbackExpressive = [
+  {id:"longanhuan_v3.1",name:"Huan",language:"Multilingual",gender:"Voice"},
+  {id:"longanlingxin_v3.1",name:"Lingxin",language:"Multilingual",gender:"Voice"},
+  {id:"longanfengyue_v3.1",name:"Fengyue",language:"Multilingual",gender:"Voice"},
+  {id:"xunanchuan_v3.1",name:"An Chuan",language:"Multilingual",gender:"Voice"}
+];
+
 scriptInput.addEventListener("input", () => {
-  document.getElementById("count").textContent =
-    scriptInput.value.length + " / 3000";
+  $("count").textContent = scriptInput.value.length + " / 3000";
 });
 
 speedInput.addEventListener("input", () => {
   speedValue.textContent = Number(speedInput.value).toFixed(1) + "×";
 });
 
-async function loadVoices() {
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = "status " + type;
+}
+
+function normalizeVoices(list) {
+  return list.map(v => ({
+    id: v.id || v.voice,
+    name: v.name || v.label || v.id || v.voice,
+    language: v.language || "Multilingual",
+    gender: v.gender || "Voice"
+  }));
+}
+
+function setEngine(next) {
+  engine = next;
+
+  const isK = engine === "kokoro";
+
+  $("kokoroBtn").classList.toggle("active", isK);
+  $("expressiveBtn").classList.toggle("active", !isK);
+
+  $("kokoroSettings").classList.toggle("hidden", !isK);
+  $("expressiveSettings").classList.toggle("hidden", isK);
+
+  $("versionBadge").textContent = isK ? "VOICE V2" : "VOICE V3";
+
+  $("engineNote").textContent = isK
+    ? "Kokoro V2 · 54-voice library · Standard natural speech."
+    : "Qwen Audio 3.1 TTS Flash · Emotion and delivery instructions.";
+
+  $("libraryTitle").textContent = isK
+    ? "🎙️ Voice library"
+    : "✨ Expressive voices";
+
+  $("generate").textContent = isK
+    ? "✦ Generate AI Voice"
+    : "✦ Generate Expressive Voice";
+
+  renderVoices();
+  statusBox.className = "status";
+}
+
+$("kokoroBtn").addEventListener("click", () => setEngine("kokoro"));
+$("expressiveBtn").addEventListener("click", () => setEngine("expressive"));
+
+async function loadKokoroVoices() {
   try {
-    const response = await fetch(API + "/v1/voices");
+    const response = await fetch(API + "v1/voices");
     const data = await response.json();
 
     if (!response.ok || !data.success || !Array.isArray(data.voices)) {
-      throw new Error("Unable to load voice library.");
+      throw new Error(data.error || "Unable to load Kokoro voices.");
     }
 
-    voices = data.voices;
+    kokoroVoices = normalizeVoices(data.voices);
 
-    if (voices.length === 0) {
-      throw new Error("No voices are currently available.");
-    }
-
-    selectedVoice = voices.find(v => v.id === "am_michael") || voices[0];
+    selectedKokoro =
+      kokoroVoices.find(v => v.id === "am_michael") ||
+      kokoroVoices[0] ||
+      null;
 
     renderVoices();
+
   } catch (error) {
-    voiceList.innerHTML =
-      '<p style="color:#ff9caa;font-size:13px">' +
-      error.message + ' Please refresh the page.</p>';
     voiceCount.textContent = "Unavailable";
+
+    voiceList.innerHTML =
+      '<p style="color:#ff9caa;font-size:13px">Could not load Kokoro voices: ' +
+      escapeHTML(error.message) +
+      '</p>';
   }
 }
 
-function renderVoices() {
-  const language = languageInput.value;
-  const gender = genderInput.value;
-  const search = document.getElementById("voiceSearch").value;
+async function loadExpressiveVoices() {
+  try {
+    const response = await fetch(API + "v1/expressive-voices");
+    const data = await response.json();
 
-  let filtered = voices.filter(v =>
-    v.language === language &&
-    (gender === "All" || v.gender === gender) &&
-    (search !== "Popular" || popularVoices.includes(v.id))
-  );
+    if (!response.ok || !data.success || !Array.isArray(data.voices)) {
+      throw new Error(data.error || "Unable to load expressive voices.");
+    }
+
+    expressiveVoices = normalizeVoices(data.voices);
+
+    if (!expressiveVoices.length) {
+      throw new Error("No expressive voices are available.");
+    }
+
+  } catch (error) {
+    expressiveVoices = fallbackExpressive;
+    console.warn("Expressive voice list endpoint:", error);
+  }
+
+  selectedExpressive = expressiveVoices[0] || null;
+  renderVoices();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+
+function renderVoices() {
+  const isK = engine === "kokoro";
+  const all = isK ? kokoroVoices : expressiveVoices;
+
+  const filtered = isK
+    ? all.filter(v =>
+        v.language === languageInput.value &&
+        (genderInput.value === "All" || v.gender === genderInput.value) &&
+        ($("voiceSearch").value !== "Popular" || popularVoices.includes(v.id))
+      )
+    : all;
+
+  const selected = isK ? selectedKokoro : selectedExpressive;
 
   voiceCount.textContent = filtered.length + " voices";
 
   if (!filtered.length) {
     voiceList.innerHTML =
-      '<p style="color:#929bb1;font-size:13px">No voices match these filters.</p>';
+      '<p style="color:#929bb1;font-size:13px">' +
+      (all.length ? "No voices match these filters." : "Loading voices...") +
+      '</p>';
     return;
   }
 
   voiceList.innerHTML = filtered.map(v => `
-    <div class="voice ${selectedVoice && selectedVoice.id === v.id ? "selected" : ""}"
-         data-id="${v.id}">
+    <div class="voice ${selected && selected.id === v.id ? "selected" : ""}"
+         data-id="${escapeHTML(v.id)}">
       <div class="voice-name">
-        <span class="voice-symbol">${v.gender === "Female" ? "♀" : "♂"}</span>
-        ${v.name}
+        <span class="voice-symbol">${isK ? (v.gender === "Female" ? "♀" : "♂") : "✦"}</span>
+        ${escapeHTML(v.name)}
       </div>
-      <div class="voice-info">${v.language} · ${v.gender}</div>
+      <div class="voice-info">
+        ${escapeHTML(v.language)} · ${escapeHTML(v.gender)}
+      </div>
     </div>
   `).join("");
 
   voiceList.querySelectorAll(".voice").forEach(card => {
     card.addEventListener("click", () => {
-      selectedVoice = voices.find(v => v.id === card.dataset.id);
+      const chosen = all.find(v => v.id === card.dataset.id);
+
+      if (isK) {
+        selectedKokoro = chosen;
+      } else {
+        selectedExpressive = chosen;
+      }
+
       renderVoices();
     });
   });
 }
 
 languageInput.addEventListener("change", () => {
-  selectedVoice = null;
+  selectedKokoro = null;
   renderVoices();
 });
 
 genderInput.addEventListener("change", renderVoices);
-document.getElementById("voiceSearch").addEventListener("change", renderVoices);
+$("voiceSearch").addEventListener("change", renderVoices);
 
-function showStatus(message, type) {
-  statusBox.textContent = message;
-  statusBox.className = "status " + type;
+function combineInstructions() {
+  const emotion = $("emotion").value;
+  const extra = $("delivery").value.trim();
+  const language = languageInput.value;
+
+  const languageInstruction = "Speak in " + language + ".";
+
+  return [emotion, languageInstruction, extra]
+    .filter(Boolean)
+    .join(" ")
+    .slice(0, 500);
 }
 
-generateButton.addEventListener("click", async () => {
+async function readError(response) {
+  let data = {};
+
+  try {
+    data = await response.json();
+  } catch (e) {}
+
+  return data.details ||
+    data.error ||
+    data.message ||
+    ("Request failed (" + response.status + ").");
+}
+
+async function generate() {
   const text = scriptInput.value.trim();
 
   if (!text) {
@@ -575,7 +457,11 @@ generateButton.addEventListener("click", async () => {
     return;
   }
 
-  if (!selectedVoice) {
+  const selected = engine === "kokoro"
+    ? selectedKokoro
+    : selectedExpressive;
+
+  if (!selected) {
     showStatus("Please select a voice.", "error");
     return;
   }
@@ -583,35 +469,44 @@ generateButton.addEventListener("click", async () => {
   generateButton.disabled = true;
   generateButton.textContent = "Generating your voice...";
   resultBox.style.display = "none";
-  showStatus("Creating your AI voice. Please wait...", "loading");
+
+  showStatus(
+    engine === "kokoro"
+      ? "Creating your Kokoro AI voice..."
+      : "Creating your expressive AI voice...",
+    "loading"
+  );
 
   try {
-    const response = await fetch(API + "/v1/speech", {
+    const path = engine === "kokoro"
+      ? "v1/speech"
+      : "v1/expressive-speech";
+
+    const payload = engine === "kokoro"
+      ? {
+          text: text,
+          voice: selected.id,
+          speed: Number(speedInput.value)
+        }
+      : {
+          text: text,
+          voice: selected.id,
+          speed: Number(speedInput.value),
+          instructions: combineInstructions()
+        };
+
+    const response = await fetch(API + path, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-        text: text,
-        voice: selectedVoice.id,
-        speed: Number(speedInput.value)
-      })
+      body: JSON.stringify(payload)
     });
 
     const contentType = response.headers.get("content-type") || "";
 
     if (!response.ok || !contentType.includes("audio/")) {
-      let errorData = {};
-
-      try {
-        errorData = await response.json();
-      } catch (e) {}
-
-      throw new Error(
-        errorData.details ||
-        errorData.error ||
-        "Voice generation failed. Please try again."
-      );
+      throw new Error(await readError(response));
     }
 
     const audioBlob = await response.blob();
@@ -627,25 +522,36 @@ generateButton.addEventListener("click", async () => {
     audioURL = URL.createObjectURL(audioBlob);
 
     player.src = audioURL;
+
     download.href = audioURL;
-    download.download = "animora-voice-" + Date.now() + ".mp3";
+    download.download = "animora-" + engine + "-" + Date.now() + ".mp3";
 
     resultBox.style.display = "block";
+
     showStatus("Your AI voice is ready!", "success");
 
     player.play().catch(() => {});
 
   } catch (error) {
-    showStatus(error.message, "error");
+    showStatus(
+      error.message || "Voice generation failed. Please try again.",
+      "error"
+    );
+
   } finally {
     generateButton.disabled = false;
-    generateButton.textContent = "✦ Generate AI Voice";
-  }
-});
 
-loadVoices();
+    generateButton.textContent = engine === "kokoro"
+      ? "✦ Generate AI Voice"
+      : "✦ Generate Expressive Voice";
+  }
+}
+
+generateButton.addEventListener("click", generate);
+
+loadKokoroVoices();
+loadExpressiveVoices();
 </script>
 
 </body>
 </html>
-```
