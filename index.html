@@ -1,410 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b12">
-<title>Animora Voice V7 — AI Voice Studio</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--bg:#090b12;--panel:#111522;--panel2:#171c2c;--border:#252b3c;--text:#f5f6ff;--muted:#929bb1;--purple:#8b5cf6;--pink:#ec4899;--green:#39d99a}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#241a42 0%,var(--bg) 48%);color:var(--text);font-family:'DM Sans',sans-serif}
-button,select,textarea,input{font:inherit}
-header{min-height:72px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0c0f18}
-.logo{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;letter-spacing:-1px}.logo span{color:#a78bfa}
-.badge{font-size:11px;color:#c4b5fd;border:1px solid #514078;background:#211a37;padding:5px 9px;border-radius:20px;margin-left:7px;vertical-align:middle;letter-spacing:0}
-.header-right{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:12px}
-.nav-wrap{position:relative}
-.nav-toggle{border:1px solid #514078;background:#211a37;color:#eee7ff;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
-.nav-menu{position:absolute;right:0;top:calc(100% + 12px);width:min(290px,calc(100vw - 30px));padding:8px;background:#151a29;border:1px solid #383149;border-radius:14px;box-shadow:0 18px 50px #0009;z-index:50;display:none}
-.nav-menu.open{display:block}
-.nav-menu a{display:flex;align-items:center;gap:11px;color:#e8e9f4;text-decoration:none;padding:12px;border-radius:9px;font-size:13px;font-weight:700}
-.nav-menu a:hover,.nav-menu a:focus{background:#29213f;color:#fff;outline:none}
-.nav-menu a span{width:22px;text-align:center}
-.nav-menu .nav-caption{color:#929bb1;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:9px 12px 5px}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-main{max-width:1120px;margin:42px auto;padding:0 20px}
-.hero{text-align:center;margin-bottom:32px}
-.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0 0 12px;letter-spacing:-2px}
-.gradient{background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);margin:0;font-size:15px}
-.studio{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.card{background:rgba(17,21,34,.96);border:1px solid var(--border);border-radius:18px;padding:23px;box-shadow:0 16px 45px #0002}
-.card h2{font-family:'Space Grotesk',sans-serif;font-size:19px;margin:0 0 18px}
-.label{display:block;font-size:13px;font-weight:700;margin:17px 0 9px}
-textarea{width:100%;height:175px;resize:vertical;background:#0b0e18;color:white;border:1px solid var(--border);border-radius:12px;padding:15px;outline:none;line-height:1.6}
-textarea:focus,select:focus{border-color:var(--purple)}
-textarea::placeholder{color:#687187}
-.counter{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
-select{width:100%;background:#0b0e18;color:white;border:1px solid var(--border);padding:12px;border-radius:10px;outline:none}
-.engine-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:5px 0 14px}
-.engine-btn{border:1px solid var(--border);border-radius:11px;background:#0b0e18;color:#b9c0d1;padding:13px 10px;font-weight:800;cursor:pointer}
-.engine-btn.active{border-color:#a78bfa;background:#241b3d;color:#fff;box-shadow:inset 0 0 0 1px #a78bfa}
-.engine-note{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 4px}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.speed-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
-.speed-value{color:#c4b5fd;font-weight:700}
-input[type=range]{width:100%;accent-color:var(--purple)}
-.voice-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:10px}
-.voice-count{font-size:12px;color:var(--muted);white-space:nowrap}
-.voice-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:440px;overflow-y:auto;padding:2px 4px 2px 2px}
-.voice{border:1px solid var(--border);border-radius:12px;padding:12px;background:#0c101b;cursor:pointer;transition:.2s;min-width:0}
-.voice:hover{border-color:#8061cb;transform:translateY(-1px)}
-.voice.selected{border:1px solid #a78bfa;background:#211a38}
-.voice-name{font-weight:700;font-size:14px;overflow-wrap:anywhere}
-.voice-info{color:var(--muted);font-size:11px;margin-top:5px}
-.voice-symbol{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;background:#28203e;margin-right:6px;font-size:13px}
-.generate{width:100%;border:0;border-radius:12px;padding:16px;margin-top:21px;color:white;font-size:15px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#7852e9,#c14dd6);transition:.2s}
-.generate:hover{opacity:.9;transform:translateY(-1px)}
-.generate:disabled{opacity:.55;cursor:wait;transform:none}
-.status{display:none;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.5}
-.status.loading{display:block;color:#c4b5fd;background:#211a38}.status.error{display:block;color:#ff9caa;background:#351923}.status.success{display:block;color:#65e5b3;background:#112d26}
-.result{display:none;margin-top:20px;padding:17px;background:#0c101b;border:1px solid var(--border);border-radius:13px}
-.result h3{margin:0 0 13px;font-size:15px}
-audio{width:100%;height:42px}
-.audio-precise-time{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-top:7px}
-.audio-precise-time strong{color:#c4b5fd;font-variant-numeric:tabular-nums}
-.sticky-player{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));z-index:1000;display:none;align-items:center;gap:12px;padding:11px 13px;background:rgba(17,21,34,.97);border:1px solid #514078;border-radius:15px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(14px)}
-.sticky-player.visible{display:flex}
-.sticky-play{flex:0 0 42px;width:42px;height:42px;border:0;border-radius:50%;background:linear-gradient(135deg,#7852e9,#c14dd6);color:#fff;font-size:17px;font-weight:800;cursor:pointer}
-.sticky-track{min-width:0;flex:1}
-.sticky-track-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin-bottom:5px}
-.sticky-track-top strong{color:#e9e5ff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sticky-seek{width:100%;margin:0;display:block}
-.sticky-label{font-size:11px;color:#c4b5fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
-body{padding-bottom:90px}
-.download{display:block;text-align:center;margin-top:12px;padding:12px;background:#28203e;color:#d8caff;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px}
-.audio-controls{margin-top:16px;padding:14px;background:#111522;border:1px solid var(--border);border-radius:11px}
-.audio-control-row{margin:12px 0}
-.audio-control-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:8px}
-.audio-control-head strong{color:#c4b5fd}
-.audio-help{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0}
-.audio-control-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.audio-control-actions button{border:1px solid var(--border);background:#211a38;color:#e5ddff;border-radius:9px;padding:11px 8px;font-size:12px;font-weight:700;cursor:pointer}
-.audio-control-actions button:disabled{opacity:.5;cursor:wait}
-.history-section{margin-top:22px}
-.history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.history-head h2{margin:0}
-.history-actions{display:flex;gap:8px}
-.small-btn{border:1px solid var(--border);background:#211a38;color:#d8caff;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer}
-.small-btn.danger{background:#351923;color:#ffb0bb;border-color:#66303d}
-.small-btn:disabled{opacity:.45;cursor:not-allowed}
-.history-note{color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0 16px}
-.history-list{display:grid;gap:11px}
-.history-item{background:#0c101b;border:1px solid var(--border);border-radius:13px;padding:14px}
-.history-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.history-title{font-weight:700;font-size:14px;overflow-wrap:anywhere}
-.history-meta{color:var(--muted);font-size:11px;margin-top:5px;line-height:1.5}
-.history-text{color:#c2c8d7;font-size:12px;line-height:1.5;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.history-item audio{margin-top:4px}
-.history-buttons{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.history-buttons a{display:inline-block;text-decoration:none}
-.empty-history{border:1px dashed #343b50;border-radius:12px;padding:25px 15px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
-.history-count{font-size:12px;color:var(--muted)}
-.audio-studio{margin-top:22px;scroll-margin-top:18px}
-.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.editor-control{background:#0c101b;border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px}
-.editor-control h3{font-size:14px;margin:0 0 8px}
-.editor-control p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 0}
-.editor-range-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:12px 0 6px}
-.editor-range-head strong{color:#c4b5fd}
-.editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.editor-actions button{border:1px solid var(--border);background:#211a38;color:#e5ddff;border-radius:9px;padding:11px 13px;font-size:12px;font-weight:700;cursor:pointer}
-.editor-actions button:disabled{opacity:.5;cursor:wait}
-.editor-status{font-size:12px;color:#65e5b3;min-height:18px;margin-top:10px}
-.footer{text-align:center;color:#687187;font-size:12px;margin:32px 0}
-.hidden{display:none!important}
-@media(max-width:760px){
- header{padding:0 17px}
- .header-right{font-size:11px}
- main{margin:28px auto;padding:0 13px}
- .studio{grid-template-columns:1fr}
- .hero{margin-bottom:24px}
- .card{padding:18px}
- .voice-list{max-height:360px}
- .header-right>span{display:none}
- .editor-grid{grid-template-columns:1fr}
-}
-@media(max-width:380px){.voice-list{grid-template-columns:1fr}.filters{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">animora<span>.</span> <span class="badge" id="versionBadge">VOICE V7</span></div>
-  <div class="header-right">
-    <span>AI Voice Studio</span>
-    <div class="nav-wrap">
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu">☰ Menu</button>
-      <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
-        <div class="nav-caption">Navigate Animora</div>
-        <a href="#voiceGenerator"><span>🏠</span>Voice Generator</a>
-        <a href="#voiceLibrary"><span>🎙️</span>Voice Library</a>
-        <a href="#expressiveSettings" data-nav-engine="expressive"><span>✨</span>Expressive Voices</a>
-        <a href="#audioAdjustments"><span>🎚️</span>Audio Controls</a>
-        <a href="#audioStudio"><span>✂️</span>Audio Editor</a>
-        <a href="#fadeControls"><span>🌊</span>Fade Effects</a>
-        <a href="#normalizeControls"><span>🔊</span>Audio Normalizer</a>
-        <a href="#historySection"><span>🕘</span>Audio History</a>
-      </nav>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <h1>Give your words a <span class="gradient">voice.</span></h1>
-    <p>Create natural AI speech with a voice that fits your story.</p>
-  </section>
-
-  <div class="studio">
-    <section class="card" id="voiceGenerator">
-      <h2>✍️ Create your voice</h2>
-
-      <label class="label">AI voice engine</label>
-      <div class="engine-tabs">
-        <button class="engine-btn active" id="kokoroBtn" type="button">Kokoro V2</button>
-        <button class="engine-btn" id="expressiveBtn" type="button">Expressive V3</button>
-      </div>
-      <div class="engine-note" id="engineNote">Kokoro V2 · 54-voice library · Standard natural speech.</div>
-
-      <label class="label" for="script">Your script</label>
-      <textarea id="script" maxlength="3000" placeholder="Type or paste anything you want your AI voice to say..."></textarea>
-      <div class="counter"><span>Maximum 3,000 characters</span><span id="count">0 / 3000</span></div>
-
-      <div id="kokoroSettings">
-        <label class="label" for="language">Language</label>
-        <select id="language">
-          <option value="English (US)">English (US)</option>
-          <option value="English (UK)">English (UK)</option>
-          <option value="Spanish">Spanish</option>
-          <option value="French">French</option>
-          <option value="Hindi">Hindi</option>
-          <option value="Italian">Italian</option>
-          <option value="Japanese">Japanese</option>
-          <option value="Portuguese (Brazil)">Portuguese (Brazil)</option>
-          <option value="Chinese">Chinese</option>
-        </select>
-        <div class="filters">
-          <div>
-            <label class="label" for="gender">Voice type</label>
-            <select id="gender">
-              <option value="All">All voices</option>
-              <option value="Female">Female</option>
-              <option value="Male">Male</option>
-            </select>
-          </div>
-          <div>
-            <label class="label" for="voiceSearch">Voice filter</label>
-            <select id="voiceSearch">
-              <option value="All">All voices</option>
-              <option value="Popular">Popular voices</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div id="expressiveSettings" class="hidden">
-        <label class="label" for="emotion">Emotion & delivery</label>
-        <select id="emotion">
-          <option value="Speak naturally with clear, conversational delivery.">Natural</option>
-          <option value="Speak happily with a warm, cheerful tone.">Happy</option>
-          <option value="Speak sadly with a soft, emotional tone.">Sad</option>
-          <option value="Speak angrily with intense, forceful delivery.">Angry</option>
-          <option value="Speak with excitement and energetic enthusiasm.">Excited</option>
-          <option value="Whisper softly, creating an intimate and quiet delivery.">Whisper</option>
-          <option value="Speak slowly with suspense and a tense, mysterious atmosphere.">Suspenseful</option>
-          <option value="Speak calmly and gently, with a relaxed pace.">Calm</option>
-          <option value="Use dramatic, cinematic narration with deliberate emphasis.">Dramatic</option>
-          <option value="Sound frightened and nervous, as if reacting to danger.">Fearful</option>
-          <option value="Speak confidently with a firm, assured tone.">Confident</option>
-        </select>
-
-        <label class="label" for="delivery">Additional direction (optional)</label>
-        <textarea id="delivery" style="height:85px" maxlength="500" placeholder="Example: Deep American male narrator, slow pace, pause before the final sentence."></textarea>
-        <div class="engine-note">Expressive generation uses the Qwen Audio 3.1 TTS Flash provider. Testing may require available provider credits.</div>
-      </div>
-
-      <label class="label" for="speed">Speaking speed</label>
-      <div class="speed-row"><span>Slow ← → Fast</span><span class="speed-value" id="speedValue">1.0×</span></div>
-      <input id="speed" type="range" min="0.7" max="1.5" step="0.1" value="1">
-
-      <button class="generate" id="generate" type="button">✦ Generate AI Voice</button>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
-
-      <div class="result" id="result">
-        <h3>🎧 Your generated audio</h3>
-        <audio id="player" controls></audio>
-        <div class="audio-precise-time" aria-live="off">
-          <span>Exact duration</span>
-          <strong id="preciseDuration">0.00 s</strong>
-        </div>
-
-        <div class="audio-controls" id="audioAdjustments">
-          <h3 style="margin:0 0 8px;font-size:14px">🎚️ Audio adjustments</h3>
-
-          <div class="audio-control-row">
-            <div class="audio-control-head">
-              <label for="pitch">Pitch</label>
-              <strong id="pitchValue">0 semitones</strong>
-            </div>
-            <input id="pitch" type="range" min="-6" max="6" step="1" value="0">
-          </div>
-
-          <div class="audio-control-row">
-            <div class="audio-control-head">
-              <label for="volume">Volume</label>
-              <strong id="volumeValue">100%</strong>
-            </div>
-            <input id="volume" type="range" min="0" max="100" step="1" value="100">
-          </div>
-
-          <p class="audio-help">Pitch changes the playback rate and therefore also changes the audio duration. Volume adjusts loudness. Use “Export adjusted audio” to download a new WAV file with both settings applied.</p>
-
-          <div class="audio-control-actions">
-            <button id="resetAudio" type="button">↺ Reset adjustments</button>
-            <button id="exportAudio" type="button">↓ Export adjusted audio</button>
-          </div>
-        </div>
-
-        <a class="download" id="download" download="animora-voice-original.mp3">↓ Download original audio</a>
-      </div>
-    </section>
-
-    <section class="card" id="voiceLibrary">
-      <div class="voice-top">
-        <h2 id="libraryTitle">🎙️ Voice library</h2>
-        <span class="voice-count" id="voiceCount">Loading...</span>
-      </div>
-      <div class="voice-list" id="voiceList">
-        <p style="color:#929bb1;font-size:13px">Loading voices...</p>
-      </div>
-    </section>
-  </div>
-
-  <section class="card audio-studio" id="audioStudio">
-    <h2>✂️ Audio Studio</h2>
-    <p class="history-note">Edit your latest generated recording. Set a trim range, add smooth fades, and balance loudness before exporting a processed WAV. Generate audio first to enable export.</p>
-
-    <div class="editor-grid">
-      <div class="editor-control" id="trimControls">
-        <h3>✂️ Trim audio</h3>
-        <div class="editor-range-head">
-          <label for="trimStart">Start point</label>
-          <strong id="trimStartValue">0.0 s</strong>
-        </div>
-        <input id="trimStart" type="range" min="0" max="1" step="0.1" value="0">
-
-        <div class="editor-range-head">
-          <label for="trimEnd">End point</label>
-          <strong id="trimEndValue">Full length</strong>
-        </div>
-        <input id="trimEnd" type="range" min="0.1" max="1" step="0.1" value="1">
-        <p id="durationNote">Generate audio to set trim points.</p>
-      </div>
-
-      <div class="editor-control" id="fadeControls">
-        <h3>🌊 Fade effects</h3>
-        <div class="editor-range-head">
-          <label for="fadeIn">Fade in</label>
-          <strong id="fadeInValue">0.0 s</strong>
-        </div>
-        <input id="fadeIn" type="range" min="0" max="5" step="0.1" value="0">
-
-        <div class="editor-range-head">
-          <label for="fadeOut">Fade out</label>
-          <strong id="fadeOutValue">0.0 s</strong>
-        </div>
-        <input id="fadeOut" type="range" min="0" max="5" step="0.1" value="0">
-        <p>Gradually raise the beginning or lower the ending volume.</p>
-      </div>
-
-      <div class="editor-control" id="normalizeControls">
-        <h3>🔊 Audio normalization</h3>
-        <div class="editor-range-head">
-          <label for="normalizeAudio">Normalize loudness</label>
-          <strong id="normalizeValue">Off</strong>
-        </div>
-        <select id="normalizeAudio">
-          <option value="off">Off</option>
-          <option value="on">On — peak target 95%</option>
-        </select>
-        <p>Normalization raises or lowers the overall signal peak to a consistent target. It does not provide broadcast loudness (LUFS) mastering.</p>
-      </div>
-
-      <div class="editor-control">
-        <h3>📤 Export settings</h3>
-        <p>Your export includes trim, pitch, volume, fades, and optional peak normalization. The original MP3 remains unchanged.</p>
-        <div class="editor-actions">
-          <button id="exportStudio" type="button" disabled>↓ Export edited WAV</button>
-          <button id="resetStudio" type="button">↺ Reset editor</button>
-        </div>
-        <div class="editor-status" id="editorStatus" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="card history-section" id="historySection">
-    <div class="history-head">
-      <h2>🕘 Audio history</h2>
-      <div class="history-actions">
-        <span class="history-count" id="historyCount">0 recordings</span>
-        <button class="small-btn danger" id="clearHistory" type="button" disabled>Clear history</button>
-      </div>
-    </div>
-
-    <p class="history-note">Your successful recordings are saved on this device and browser. They remain available after refreshing this page. Clearing browser data or using another device/browser may remove or hide these recordings.</p>
-
-    <div class="history-list" id="historyList">
-      <div class="empty-history">Loading your saved recordings…</div>
-    </div>
-  </section>
-
-  <div class="footer">Powered by Animora Voice · AI speech generation</div>
-</main>
-
-<div class="sticky-player" id="stickyPlayer" aria-label="Persistent audio player">
-  <button class="sticky-play" id="stickyPlay" type="button" aria-label="Play audio">▶</button>
-  <div class="sticky-track">
-    <div class="sticky-label">Now playing · Animora Voice</div>
-    <div class="sticky-track-top">
-      <span id="stickyCurrent">0.00 s</span>
-      <strong id="stickyDuration">0.00 s</strong>
-    </div>
-    <input class="sticky-seek" id="stickySeek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek audio">
-  </div>
-</div>
-
-<script>
-const API = "https://animora-voice-api.pixelreign.workers.dev/";
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#090b12"><title>Animora Voice V8 — AI Voice Studio</title><style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');:root{--bg:#090b12;--panel:#111522;--panel2:#171c2c;--border:#252b3c;--text:#f5f6ff;--muted:#929bb1;--purple:#8b5cf6;--pink:#ec4899;--green:#39d99a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#241a42 0%,var(--bg) 48%);color:var(--text);font-family:'DM Sans',sans-serif}button,select,textarea,input{font:inherit}header{min-height:72px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0c0f18}.logo{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;letter-spacing:-1px}.logo span{color:#a78bfa}.badge{font-size:11px;color:#c4b5fd;border:1px solid #514078;background:#211a37;padding:5px 9px;border-radius:20px;margin-left:7px;vertical-align:middle;letter-spacing:0}.header-right{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:12px}.nav-wrap{position:relative}.nav-toggle{border:1px solid #514078;background:#211a37;color:#eee7ff;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}.nav-menu{position:absolute;right:0;top:calc(100% + 12px);width:min(290px,calc(100vw - 30px));padding:8px;background:#151a29;border:1px solid #383149;border-radius:14px;box-shadow:0 18px 50px #0009;z-index:50;display:none}.nav-menu.open{display:block}.nav-menu a{display:flex;align-items:center;gap:11px;color:#e8e9f4;text-decoration:none;padding:12px;border-radius:9px;font-size:13px;font-weight:700}.nav-menu a:hover,.nav-menu a:focus{background:#29213f;color:#fff;outline:none}.nav-menu a span{width:22px;text-align:center}.nav-menu .nav-caption{color:#929bb1;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:9px 12px 5px}html{scroll-behavior:smooth;scroll-padding-top:20px}main{max-width:1120px;margin:42px auto;padding:0 20px}.hero{text-align:center;margin-bottom:32px}.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0 0 12px;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0;font-size:15px}.studio{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.card{background:rgba(17,21,34,.96);border:1px solid var(--border);border-radius:18px;padding:23px;box-shadow:0 16px 45px #0002}.card h2{font-family:'Space Grotesk',sans-serif;font-size:19px;margin:0 0 18px}.label{display:block;font-size:13px;font-weight:700;margin:17px 0 9px}textarea{width:100%;height:175px;resize:vertical;background:#0b0e18;color:white;border:1px solid var(--border);border-radius:12px;padding:15px;outline:none;line-height:1.6}textarea:focus,select:focus{border-color:var(--purple)}textarea::placeholder{color:#687187}.counter{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}select{width:100%;background:#0b0e18;color:white;border:1px solid var(--border);padding:12px;border-radius:10px;outline:none}.engine-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:5px 0 14px}.engine-btn{border:1px solid var(--border);border-radius:11px;background:#0b0e18;color:#b9c0d1;padding:13px 10px;font-weight:800;cursor:pointer}.engine-btn.active{border-color:#a78bfa;background:#241b3d;color:#fff;box-shadow:inset 0 0 0 1px #a78bfa}.engine-note{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 4px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}.speed-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}.speed-value{color:#c4b5fd;font-weight:700}input[type=range]{width:100%;accent-color:var(--purple)}.voice-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:10px}.voice-count{font-size:12px;color:var(--muted);white-space:nowrap}.voice-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:440px;overflow-y:auto;padding:2px 4px 2px 2px}.voice{border:1px solid var(--border);border-radius:12px;padding:12px;background:#0c101b;cursor:pointer;transition:.2s;min-width:0}.voice:hover{border-color:#8061cb;transform:translateY(-1px)}.voice.selected{border:1px solid #a78bfa;background:#211a38}.voice-name{font-weight:700;font-size:14px;overflow-wrap:anywhere}.voice-info{color:var(--muted);font-size:11px;margin-top:5px}.voice-symbol{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;background:#28203e;margin-right:6px;font-size:13px}.generate{width:100%;border:0;border-radius:12px;padding:16px;margin-top:21px;color:white;font-size:15px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#7852e9,#c14dd6);transition:.2s}.generate:hover{opacity:.9;transform:translateY(-1px)}.generate:disabled{opacity:.55;cursor:wait;transform:none}.status{display:none;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.5}.status.loading{display:block;color:#c4b5fd;background:#211a38}.status.error{display:block;color:#ff9caa;background:#351923}.status.success{display:block;color:#65e5b3;background:#112d26}.result{display:none;margin-top:20px;padding:17px;background:#0c101b;border:1px solid var(--border);border-radius:13px}.result h3{margin:0 0 13px;font-size:15px}audio{width:100%;height:42px}.audio-precise-time{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-top:7px}.audio-precise-time strong{color:#c4b5fd;font-variant-numeric:tabular-nums}.sticky-player{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));z-index:1000;display:none;align-items:center;gap:12px;padding:11px 13px;background:rgba(17,21,34,.97);border:1px solid #514078;border-radius:15px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(14px)}.sticky-player.visible{display:flex}.sticky-play{flex:0 0 42px;width:42px;height:42px;border:0;border-radius:50%;background:linear-gradient(135deg,#7852e9,#c14dd6);color:#fff;font-size:17px;font-weight:800;cursor:pointer}.sticky-track{min-width:0;flex:1}.sticky-track-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin-bottom:5px}.sticky-track-top strong{color:#e9e5ff;font-variant-numeric:tabular-nums;white-space:nowrap}.sticky-seek{width:100%;margin:0;display:block}.sticky-label{font-size:11px;color:#c4b5fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}body{padding-bottom:90px}.download{display:block;text-align:center;margin-top:12px;padding:12px;background:#28203e;color:#d8caff;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px}.audio-controls{margin-top:16px;padding:14px;background:#111522;border:1px solid var(--border);border-radius:11px}.audio-control-row{margin:12px 0}.audio-control-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:8px}.audio-control-head strong{color:#c4b5fd}.audio-help{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0}.audio-control-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.audio-control-actions button{border:1px solid var(--border);background:#211a38;color:#e5ddff;border-radius:9px;padding:11px 8px;font-size:12px;font-weight:700;cursor:pointer}.audio-control-actions button:disabled{opacity:.5;cursor:wait}.history-section{margin-top:22px}.history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.history-head h2{margin:0}.history-actions{display:flex;gap:8px}.small-btn{border:1px solid var(--border);background:#211a38;color:#d8caff;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer}.small-btn.danger{background:#351923;color:#ffb0bb;border-color:#66303d}.small-btn:disabled{opacity:.45;cursor:not-allowed}.history-note{color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0 16px}.history-list{display:grid;gap:11px}.history-item{background:#0c101b;border:1px solid var(--border);border-radius:13px;padding:14px}.history-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.history-title{font-weight:700;font-size:14px;overflow-wrap:anywhere}.history-meta{color:var(--muted);font-size:11px;margin-top:5px;line-height:1.5}.history-text{color:#c2c8d7;font-size:12px;line-height:1.5;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.history-item audio{margin-top:4px}.history-buttons{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.history-buttons a{display:inline-block;text-decoration:none}.empty-history{border:1px dashed #343b50;border-radius:12px;padding:25px 15px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}.history-count{font-size:12px;color:var(--muted)}.audio-studio{margin-top:22px;scroll-margin-top:18px}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.editor-control{background:#0c101b;border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px}.editor-control h3{font-size:14px;margin:0 0 8px}.editor-control p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 0}.editor-range-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:12px 0 6px}.editor-range-head strong{color:#c4b5fd}.editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.editor-actions button{border:1px solid var(--border);background:#211a38;color:#e5ddff;border-radius:9px;padding:11px 13px;font-size:12px;font-weight:700;cursor:pointer}.editor-actions button:disabled{opacity:.5;cursor:wait}.editor-status{font-size:12px;color:#65e5b3;min-height:18px;margin-top:10px}.footer{text-align:center;color:#687187;font-size:12px;margin:32px 0}.hidden{display:none!important}@media(max-width:760px){header{padding:0 17px}.header-right{font-size:11px}main{margin:28px auto;padding:0 13px}.studio{grid-template-columns:1fr}.hero{margin-bottom:24px}.card{padding:18px}.voice-list{max-height:360px}.header-right>span{display:none}.editor-grid{grid-template-columns:1fr}}@media(max-width:380px){.voice-list{grid-template-columns:1fr}.filters{grid-template-columns:1fr}}</style></head><body><header><div class="logo">animora<span>.</span><span class="badge" id="versionBadge">VOICE V8</span></div><div class="header-right"><span>AI Voice Studio</span><div class="nav-wrap"><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu">☰ Menu</button><nav class="nav-menu" id="navMenu" aria-label="Main navigation"><div class="nav-caption">Navigate Animora</div><a href="#voiceGenerator"><span>🏠</span>Voice Generator</a><a href="#voiceLibrary"><span>🎙️</span>Voice Library</a><a href="#expressiveSettings" data-nav-engine="expressive"><span>✨</span>Expressive Voices</a><a href="#voiceCloning"><span>🧬</span>Voice Cloning</a><a href="#audioAdjustments"><span>🎚️</span>Audio Controls</a><a href="#audioStudio"><span>✂️</span>Audio Editor</a><a href="#fadeControls"><span>🌊</span>Fade Effects</a><a href="#normalizeControls"><span>🔊</span>Audio Normalizer</a><a href="#historySection"><span>🕘</span>Audio History</a></nav></div></div></header><main><section class="hero"><h1>Give your words a <span class="gradient">voice.</span></h1><p>Create natural AI speech with a voice that fits your story.</p></section><div class="studio"><section class="card" id="voiceGenerator"><h2>✍️ Create your voice</h2><label class="label">AI voice engine</label><div class="engine-tabs"><button class="engine-btn active" id="kokoroBtn" type="button">Kokoro V2</button><button class="engine-btn" id="expressiveBtn" type="button">Expressive V3</button></div><div class="engine-note" id="engineNote">Kokoro V2 · 54-voice library · Standard natural speech.</div><label class="label" for="script">Your script</label><textarea id="script" maxlength="3000" placeholder="Type or paste anything you want your AI voice to say..."></textarea><div class="counter"><span>Maximum 3,000 characters</span><span id="count">0 / 3000</span></div><div id="kokoroSettings"><label class="label" for="language">Language</label><select id="language"><option value="English (US)">English (US)</option><option value="English (UK)">English (UK)</option><option value="Spanish">Spanish</option><option value="French">French</option><option value="Hindi">Hindi</option><option value="Italian">Italian</option><option value="Japanese">Japanese</option><option value="Portuguese (Brazil)">Portuguese (Brazil)</option><option value="Chinese">Chinese</option></select><div class="filters"><div><label class="label" for="gender">Voice type</label><select id="gender"><option value="All">All voices</option><option value="Female">Female</option><option value="Male">Male</option></select></div><div><label class="label" for="voiceSearch">Voice filter</label><select id="voiceSearch"><option value="All">All voices</option><option value="Popular">Popular voices</option></select></div></div></div><div id="expressiveSettings" class="hidden"><label class="label" for="emotion">Emotion & delivery</label><select id="emotion"><option value="Speak naturally with clear, conversational delivery.">Natural</option><option value="Speak happily with a warm, cheerful tone.">Happy</option><option value="Speak sadly with a soft, emotional tone.">Sad</option><option value="Speak angrily with intense, forceful delivery.">Angry</option><option value="Speak with excitement and energetic enthusiasm.">Excited</option><option value="Whisper softly, creating an intimate and quiet delivery.">Whisper</option><option value="Speak slowly with suspense and a tense, mysterious atmosphere.">Suspenseful</option><option value="Speak calmly and gently, with a relaxed pace.">Calm</option><option value="Use dramatic, cinematic narration with deliberate emphasis.">Dramatic</option><option value="Sound frightened and nervous, as if reacting to danger.">Fearful</option><option value="Speak confidently with a firm, assured tone.">Confident</option></select><label class="label" for="delivery">Additional direction (optional)</label><textarea id="delivery" style="height:85px" maxlength="500" placeholder="Example: Deep American male narrator, slow pace, pause before the final sentence."></textarea><div class="engine-note">Expressive generation uses the Qwen Audio 3.1 TTS Flash provider. Testing may require available provider credits.</div></div><label class="label" for="speed">Speaking speed</label><div class="speed-row"><span>Slow ← → Fast</span><span class="speed-value" id="speedValue">1.0×</span></div><input id="speed" type="range" min="0.7" max="1.5" step="0.1" value="1"><button class="generate" id="generate" type="button">✦ Generate AI Voice</button><div class="status" id="status" role="status" aria-live="polite"></div><div class="result" id="result"><h3>🎧 Your generated audio</h3><audio id="player" controls></audio><div class="audio-precise-time" aria-live="off"><span>Exact duration</span><strong id="preciseDuration">0.00 s</strong></div><div class="audio-controls" id="audioAdjustments"><h3 style="margin:0 0 8px;font-size:14px">🎚️ Audio adjustments</h3><div class="audio-control-row"><div class="audio-control-head"><label for="pitch">Pitch</label><strong id="pitchValue">0 semitones</strong></div><input id="pitch" type="range" min="-6" max="6" step="1" value="0"></div><div class="audio-control-row"><div class="audio-control-head"><label for="volume">Volume</label><strong id="volumeValue">100%</strong></div><input id="volume" type="range" min="0" max="100" step="1" value="100"></div><p class="audio-help">Pitch changes the playback rate and therefore also changes the audio duration. Volume adjusts loudness. Use “Export adjusted audio” to download a new WAV file with both settings applied.</p><div class="audio-control-actions"><button id="resetAudio" type="button">↺ Reset adjustments</button><button id="exportAudio" type="button">↓ Export adjusted audio</button></div></div><a class="download" id="download" download="animora-voice-original.mp3">↓ Download original audio</a></div></section><section class="card" id="voiceLibrary"><div class="voice-top"><h2 id="libraryTitle">🎙️ Voice library</h2><span class="voice-count" id="voiceCount">Loading...</span></div><div class="voice-list" id="voiceList"><p style="color:#929bb1;font-size:13px">Loading voices...</p></div></section></div><section class="card audio-studio" id="voiceCloning" style="margin-top:22px;scroll-margin-top:18px"><h2>🧬 Voice Cloning Studio</h2><p class="history-note">Create a reusable voice from a short recording, then generate speech in that voice. Powered by Sarvam AI.</p><div class="editor-grid"><div class="editor-control"><h3>🔐 Private beta access</h3><label class="label" for="cloneAccessCode">Animora access code</label><input id="cloneAccessCode" type="password" autocomplete="off" placeholder="Enter your private beta code" style="width:100%;background:#0b0e18;color:white;border:1px solid var(--border);padding:12px;border-radius:10px"><p>Your access code is used only for cloning requests and is not saved in browser storage.</p></div><div class="editor-control"><h3>🎙️ Create a cloned voice</h3><label class="label" for="cloneName">Voice name</label><input id="cloneName" maxlength="100" placeholder="e.g. My Narrator Voice" style="width:100%;background:#0b0e18;color:white;border:1px solid var(--border);padding:12px;border-radius:10px"><label class="label" for="cloneLanguage">Recording language</label><select id="cloneLanguage"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option><option value="pa-IN">Punjabi</option><option value="bn-IN">Bengali</option><option value="gu-IN">Gujarati</option><option value="mr-IN">Marathi</option><option value="ta-IN">Tamil</option><option value="te-IN">Telugu</option><option value="kn-IN">Kannada</option><option value="ml-IN">Malayalam</option><option value="od-IN">Odia</option><option value="as-IN">Assamese</option></select><label class="label" for="cloneFile">Voice sample (WAV or MP3)</label><input id="cloneFile" type="file" accept="audio/wav,audio/x-wav,audio/mpeg,audio/mp3,audio/flac,audio/aac,audio/ogg,audio/mp4" style="width:100%;color:#cbd0df;font-size:12px"><p>Use one clear speaker, with at least 5 seconds of speech. 10–15 seconds is recommended. Maximum upload: 50 MB. Avoid music and background noise.</p><label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#cbd0df;line-height:1.5;margin-top:12px"><input id="cloneConsent" type="checkbox" style="margin-top:3px;accent-color:#8b5cf6"> I confirm this is my voice or I have explicit permission to clone and use it.</label><button class="generate" id="createClone" type="button">✦ Create My Voice</button></div></div><div class="status" id="cloneStatus" role="status" aria-live="polite"></div><div class="editor-control" style="margin-top:16px"><h3>🗣️ Generate speech with your cloned voice</h3><label class="label" for="savedCloneVoices">Your saved voices on this browser</label><select id="savedCloneVoices"><option value="">No cloned voices saved yet</option></select><label class="label" for="cloneText">Text to speak (maximum 1,000 characters)</label><textarea id="cloneText" maxlength="1000" style="height:125px" placeholder="Write the text you want your cloned voice to speak..."></textarea><div class="speed-row"><span>Speaking speed</span><span class="speed-value" id="cloneSpeedValue">1.0×</span></div><input id="cloneSpeed" type="range" min="0.5" max="2" step="0.1" value="1"><div class="editor-actions"><button class="small-btn" id="generateCloneSpeech" type="button">▶ Generate cloned speech</button><button class="small-btn danger" id="deleteCloneVoice" type="button">Delete selected voice</button></div><audio id="clonePlayer" controls style="display:none;margin-top:14px"></audio><a class="download" id="cloneDownload" href="#" download="animora-cloned-voice.mp3" style="display:none">↓ Download cloned speech</a><p class="audio-help">Your browser stores only the voice name and voice ID. Sarvam stores the saved voice in your workspace until it is deleted. Your saved list is local to this browser.</p></div></section><section class="card audio-studio" id="audioStudio"><h2>✂️ Audio Studio</h2><p class="history-note">Edit your latest generated recording. Set a trim range, add smooth fades, and balance loudness before exporting a processed WAV. Generate audio first to enable export.</p><div class="editor-grid"><div class="editor-control" id="trimControls"><h3>✂️ Trim audio</h3><div class="editor-range-head"><label for="trimStart">Start point</label><strong id="trimStartValue">0.0 s</strong></div><input id="trimStart" type="range" min="0" max="1" step="0.1" value="0"><div class="editor-range-head"><label for="trimEnd">End point</label><strong id="trimEndValue">Full length</strong></div><input id="trimEnd" type="range" min="0.1" max="1" step="0.1" value="1"><p id="durationNote">Generate audio to set trim points.</p></div><div class="editor-control" id="fadeControls"><h3>🌊 Fade effects</h3><div class="editor-range-head"><label for="fadeIn">Fade in</label><strong id="fadeInValue">0.0 s</strong></div><input id="fadeIn" type="range" min="0" max="5" step="0.1" value="0"><div class="editor-range-head"><label for="fadeOut">Fade out</label><strong id="fadeOutValue">0.0 s</strong></div><input id="fadeOut" type="range" min="0" max="5" step="0.1" value="0"><p>Gradually raise the beginning or lower the ending volume.</p></div><div class="editor-control" id="normalizeControls"><h3>🔊 Audio normalization</h3><div class="editor-range-head"><label for="normalizeAudio">Normalize loudness</label><strong id="normalizeValue">Off</strong></div><select id="normalizeAudio"><option value="off">Off</option><option value="on">On — peak target 95%</option></select><p>Normalization raises or lowers the overall signal peak to a consistent target. It does not provide broadcast loudness (LUFS) mastering.</p></div><div class="editor-control"><h3>📤 Export settings</h3><p>Your export includes trim, pitch, volume, fades, and optional peak normalization. The original MP3 remains unchanged.</p><div class="editor-actions"><button id="exportStudio" type="button" disabled>↓ Export edited WAV</button><button id="resetStudio" type="button">↺ Reset editor</button></div><div class="editor-status" id="editorStatus" aria-live="polite"></div></div></div></section><section class="card history-section" id="historySection"><div class="history-head"><h2>🕘 Audio history</h2><div class="history-actions"><span class="history-count" id="historyCount">0 recordings</span><button class="small-btn danger" id="clearHistory" type="button" disabled>Clear history</button></div></div><p class="history-note">Your successful recordings are saved on this device and browser. They remain available after refreshing this page. Clearing browser data or using another device/browser may remove or hide these recordings.</p><div class="history-list" id="historyList"><div class="empty-history">Loading your saved recordings…</div></div></section><div class="footer">Powered by Animora Voice · AI speech generation</div></main><div class="sticky-player" id="stickyPlayer" aria-label="Persistent audio player"><button class="sticky-play" id="stickyPlay" type="button" aria-label="Play audio">▶</button><div class="sticky-track"><div class="sticky-label">Now playing · Animora Voice</div><div class="sticky-track-top"><span id="stickyCurrent">0.00 s</span><strong id="stickyDuration">0.00 s</strong></div><input class="sticky-seek" id="stickySeek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek audio"></div></div><script>const API = "https://animora-voice-api.pixelreign.workers.dev/";
 const $ = id => document.getElementById(id);
-
 /* NAVIGATION MENU */
 const navToggle=$("navToggle");
 const navMenu=$("navMenu");
-
 function closeNav(){
-  navMenu.classList.remove("open");
-  navToggle.setAttribute("aria-expanded","false");
+navMenu.classList.remove("open");
+navToggle.setAttribute("aria-expanded","false");
 }
-
 navToggle.addEventListener("click",()=>{
-  const open=!navMenu.classList.contains("open");
-  navMenu.classList.toggle("open",open);
-  navToggle.setAttribute("aria-expanded",String(open));
+const open=!navMenu.classList.contains("open");
+navMenu.classList.toggle("open",open);
+navToggle.setAttribute("aria-expanded",String(open));
 });
-
 document.addEventListener("click",event=>{
-  if(!event.target.closest(".nav-wrap"))closeNav();
+if(!event.target.closest(".nav-wrap"))closeNav();
 });
-
 navMenu.querySelectorAll("a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    if(link.dataset.navEngine==="expressive")setEngine("expressive");
-    closeNav();
-  });
+link.addEventListener("click",()=>{
+if(link.dataset.navEngine==="expressive")setEngine("expressive");
+closeNav();
 });
-
+});
 const scriptInput=$("script");
 const languageInput=$("language");
 const genderInput=$("gender");
@@ -425,8 +41,6 @@ const stickyDuration=$("stickyDuration");
 const preciseDuration=$("preciseDuration");
 const pitchInput=$("pitch");
 const volumeInput=$("volume");
-const exportButton=$("exportAudio");
-
 let currentAudioBlob=null;
 let engine="kokoro";
 let kokoroVoices=[];
@@ -436,1104 +50,962 @@ let selectedExpressive=null;
 let audioURL=null;
 let exactAudioDuration=0;
 let isSeekingSticky=false;
-
 function formatPreciseTime(seconds){
-  if(!Number.isFinite(seconds)||seconds<0)return "0.00 s";
-  return seconds.toFixed(2)+" s";
+if(!Number.isFinite(seconds)||seconds<0)return "0.00 s";
+return seconds.toFixed(2)+" s";
 }
-
 function updateStickyPlayer(){
-  const duration=exactAudioDuration||player.duration||0;
-  const current=Number.isFinite(player.currentTime)?player.currentTime:0;
-
-  stickyCurrent.textContent=formatPreciseTime(current);
-  stickyDuration.textContent=formatPreciseTime(duration);
-  preciseDuration.textContent=formatPreciseTime(duration);
-
-  if(!isSeekingSticky){
-    stickySeek.max=String(Math.max(duration,0.01));
-    stickySeek.value=String(Math.min(current,duration||0));
-  }
-
-  const playing=!player.paused&&!player.ended;
-  stickyPlay.textContent=playing?"Ⅱ":"▶";
-  stickyPlay.setAttribute("aria-label",playing?"Pause audio":"Play audio");
+const duration=exactAudioDuration||player.duration||0;
+const current=Number.isFinite(player.currentTime)?player.currentTime:0;
+stickyCurrent.textContent=formatPreciseTime(current);
+stickyDuration.textContent=formatPreciseTime(duration);
+preciseDuration.textContent=formatPreciseTime(duration);
+if(!isSeekingSticky){
+stickySeek.max=String(Math.max(duration,0.01));
+stickySeek.value=String(Math.min(current,duration||0));
 }
-
+const playing=!player.paused&&!player.ended;
+stickyPlay.textContent=playing?"Ⅱ":"▶";
+stickyPlay.setAttribute("aria-label",playing?"Pause audio":"Play audio");
+}
 stickyPlay.addEventListener("click",()=>{
-  if(!player.src)return;
-  if(player.paused)player.play().catch(()=>{});
-  else player.pause();
+if(!player.src)return;
+if(player.paused)player.play().catch(()=>{});
+else player.pause();
 });
-
 stickySeek.addEventListener("input",()=>{
-  isSeekingSticky=true;
-  stickyCurrent.textContent=formatPreciseTime(Number(stickySeek.value));
+isSeekingSticky=true;
+stickyCurrent.textContent=formatPreciseTime(Number(stickySeek.value));
 });
-
 stickySeek.addEventListener("change",()=>{
-  if(Number.isFinite(player.duration)){
-    player.currentTime=Math.min(Number(stickySeek.value),player.duration);
-  }
-  isSeekingSticky=false;
-  updateStickyPlayer();
+if(Number.isFinite(player.duration)){
+player.currentTime=Math.min(Number(stickySeek.value),player.duration);
+}
+isSeekingSticky=false;
+updateStickyPlayer();
 });
-
 ["loadedmetadata","durationchange","timeupdate","play","pause","ended","seeked"].forEach(eventName=>{
-  player.addEventListener(eventName,()=>{
-    if(Number.isFinite(player.duration)&&player.duration>0){
-      exactAudioDuration=player.duration;
-    }
-    updateStickyPlayer();
-  });
+player.addEventListener(eventName,()=>{
+if(Number.isFinite(player.duration)&&player.duration>0){
+exactAudioDuration=player.duration;
+}
+updateStickyPlayer();
 });
-
+});
 const HISTORY_DB="animoraVoiceHistory";
 const HISTORY_STORE="recordings";
 const MAX_HISTORY=50;
 let historyDB=null;
-
 const popularVoices=[
-  "af_heart","af_bella","am_michael","am_fenrir",
-  "bf_emma","bm_daniel","hf_alpha","hm_omega"
+"af_heart","af_bella","am_michael","am_fenrir",
+"bf_emma","bm_daniel","hf_alpha","hm_omega"
 ];
-
 const fallbackExpressive=[
-  {id:"longanhuan_v3.1",name:"Huan",language:"Multilingual",gender:"Voice"},
-  {id:"longanlingxin_v3.1",name:"Lingxin",language:"Multilingual",gender:"Voice"},
-  {id:"longanfengyue_v3.1",name:"Fengyue",language:"Multilingual",gender:"Voice"},
-  {id:"xunanchuan_v3.1",name:"An Chuan",language:"Multilingual",gender:"Voice"}
+{id:"longanhuan_v3.1",name:"Huan",language:"Multilingual",gender:"Voice"},
+{id:"longanlingxin_v3.1",name:"Lingxin",language:"Multilingual",gender:"Voice"},
+{id:"longanfengyue_v3.1",name:"Fengyue",language:"Multilingual",gender:"Voice"},
+{id:"xunanchuan_v3.1",name:"An Chuan",language:"Multilingual",gender:"Voice"}
 ];
-
 scriptInput.addEventListener("input",()=>{
-  $("count").textContent=scriptInput.value.length+" / 3000";
+$("count").textContent=scriptInput.value.length+" / 3000";
 });
-
 speedInput.addEventListener("input",()=>{
-  speedValue.textContent=Number(speedInput.value).toFixed(1)+"×";
+speedValue.textContent=Number(speedInput.value).toFixed(1)+"×";
 });
-
 function showStatus(message,type){
-  statusBox.textContent=message;
-  statusBox.className="status "+type;
+statusBox.textContent=message;
+statusBox.className="status "+type;
 }
-
 function normalizeVoices(list){
-  return list.map(v=>({
-    id:v.id||v.voice,
-    name:v.name||v.label||v.id||v.voice,
-    language:v.language||"Multilingual",
-    gender:v.gender||"Voice"
-  }));
+return list.map(v=>({
+id:v.id||v.voice,
+name:v.name||v.label||v.id||v.voice,
+language:v.language||"Multilingual",
+gender:v.gender||"Voice"
+}));
 }
-
 function setEngine(next){
-  engine=next;
-  const isK=engine==="kokoro";
-
-  $("kokoroBtn").classList.toggle("active",isK);
-  $("expressiveBtn").classList.toggle("active",!isK);
-
-  $("kokoroSettings").classList.toggle("hidden",!isK);
-  $("expressiveSettings").classList.toggle("hidden",isK);
-
-  $("versionBadge").textContent="VOICE V7";
-
-  $("engineNote").textContent=isK
-    ?"Kokoro V2 · 54-voice library · Standard natural speech."
-    :"Qwen Audio 3.1 TTS Flash · Emotion and delivery instructions.";
-
-  $("libraryTitle").textContent=isK
-    ?"🎙️ Voice library"
-    :"✨ Expressive voices";
-
-  $("generate").textContent=isK
-    ?"✦ Generate AI Voice"
-    :"✦ Generate Expressive Voice";
-
-  renderVoices();
-  statusBox.className="status";
+engine=next;
+const isK=engine==="kokoro";
+$("kokoroBtn").classList.toggle("active",isK);
+$("expressiveBtn").classList.toggle("active",!isK);
+$("kokoroSettings").classList.toggle("hidden",!isK);
+$("expressiveSettings").classList.toggle("hidden",isK);
+$("versionBadge").textContent="VOICE V8";
+$("engineNote").textContent=isK
+?"Kokoro V2 · 54-voice library · Standard natural speech."
+:"Qwen Audio 3.1 TTS Flash · Emotion and delivery instructions.";
+$("libraryTitle").textContent=isK
+?"🎙️ Voice library"
+:"✨ Expressive voices";
+$("generate").textContent=isK
+?"✦ Generate AI Voice"
+:"✦ Generate Expressive Voice";
+renderVoices();
+statusBox.className="status";
 }
-
 $("kokoroBtn").addEventListener("click",()=>setEngine("kokoro"));
 $("expressiveBtn").addEventListener("click",()=>setEngine("expressive"));
-
 async function loadKokoroVoices(){
-  try{
-    const response=await fetch(API+"v1/voices");
-    const data=await response.json();
-
-    if(!response.ok||!data.success||!Array.isArray(data.voices)){
-      throw new Error(data.error||"Unable to load Kokoro voices.");
-    }
-
-    kokoroVoices=normalizeVoices(data.voices);
-    selectedKokoro=kokoroVoices.find(v=>v.id==="am_michael")||kokoroVoices[0]||null;
-    renderVoices();
-
-  }catch(error){
-    voiceCount.textContent="Unavailable";
-    voiceList.innerHTML='<p style="color:#ff9caa;font-size:13px">Could not load Kokoro voices: '+escapeHTML(error.message)+'</p>';
-  }
+try{
+const response=await fetch(API+"v1/voices");
+const data=await response.json();
+if(!response.ok||!data.success||!Array.isArray(data.voices)){
+throw new Error(data.error||"Unable to load Kokoro voices.");
 }
-
+kokoroVoices=normalizeVoices(data.voices);
+selectedKokoro=kokoroVoices.find(v=>v.id==="am_michael")||kokoroVoices[0]||null;
+renderVoices();
+}catch(error){
+voiceCount.textContent="Unavailable";
+voiceList.innerHTML='<p style="color:#ff9caa;font-size:13px">Could not load Kokoro voices: '+escapeHTML(error.message)+'</p>';
+}
+}
 async function loadExpressiveVoices(){
-  try{
-    const response=await fetch(API+"v1/expressive-voices");
-    const data=await response.json();
-
-    if(!response.ok||!data.success||!Array.isArray(data.voices)){
-      throw new Error(data.error||"Unable to load expressive voices.");
-    }
-
-    expressiveVoices=normalizeVoices(data.voices);
-
-    if(!expressiveVoices.length){
-      throw new Error("No expressive voices are available.");
-    }
-
-  }catch(error){
-    expressiveVoices=fallbackExpressive;
-    console.warn("Expressive voice list endpoint:",error);
-  }
-
-  selectedExpressive=expressiveVoices[0]||null;
-  renderVoices();
+try{
+const response=await fetch(API+"v1/expressive-voices");
+const data=await response.json();
+if(!response.ok||!data.success||!Array.isArray(data.voices)){
+throw new Error(data.error||"Unable to load expressive voices.");
 }
-
+expressiveVoices=normalizeVoices(data.voices);
+if(!expressiveVoices.length){
+throw new Error("No expressive voices are available.");
+}
+}catch(error){
+expressiveVoices=fallbackExpressive;
+console.warn("Expressive voice list endpoint:",error);
+}
+selectedExpressive=expressiveVoices[0]||null;
+renderVoices();
+}
 function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,ch=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[ch]));
+return String(value).replace(/[&<>"']/g,ch=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[ch]));
 }
-
 function renderVoices(){
-  const isK=engine==="kokoro";
-  const all=isK?kokoroVoices:expressiveVoices;
-
-  const filtered=isK
-    ?all.filter(v=>
-      v.language===languageInput.value&&
-      (genderInput.value==="All"||v.gender===genderInput.value)&&
-      ($("voiceSearch").value!=="Popular"||popularVoices.includes(v.id))
-    )
-    :all;
-
-  const selected=isK?selectedKokoro:selectedExpressive;
-
-  voiceCount.textContent=filtered.length+" voices";
-
-  if(!filtered.length){
-    voiceList.innerHTML='<p style="color:#929bb1;font-size:13px">'+
-      (all.length?"No voices match these filters.":"Loading voices...")+
-      '</p>';
-    return;
-  }
-
-  voiceList.innerHTML=filtered.map(v=>`
-    <div class="voice ${selected&&selected.id===v.id?"selected":""}" data-id="${escapeHTML(v.id)}">
-      <div class="voice-name">
-        <span class="voice-symbol">${isK?(v.gender==="Female"?"♀":"♂"):"✦"}</span>
-        ${escapeHTML(v.name)}
-      </div>
-      <div class="voice-info">${escapeHTML(v.language)} · ${escapeHTML(v.gender)}</div>
-    </div>
-  `).join("");
-
-  voiceList.querySelectorAll(".voice").forEach(card=>{
-    card.addEventListener("click",()=>{
-      const chosen=all.find(v=>v.id===card.dataset.id);
-      if(isK)selectedKokoro=chosen;
-      else selectedExpressive=chosen;
-      renderVoices();
-    });
-  });
+const isK=engine==="kokoro";
+const all=isK?kokoroVoices:expressiveVoices;
+const filtered=isK
+?all.filter(v=>
+v.language===languageInput.value&&
+(genderInput.value==="All"||v.gender===genderInput.value)&&
+($("voiceSearch").value!=="Popular"||popularVoices.includes(v.id))
+)
+:all;
+const selected=isK?selectedKokoro:selectedExpressive;
+voiceCount.textContent=filtered.length+" voices";
+if(!filtered.length){
+voiceList.innerHTML='<p style="color:#929bb1;font-size:13px">'+
+(all.length?"No voices match these filters.":"Loading voices...")+
+'</p>';
+return;
 }
-
-languageInput.addEventListener("change",()=>{
-  selectedKokoro=null;
-  renderVoices();
+voiceList.innerHTML=filtered.map(v=>`
+<div class="voice ${selected&&selected.id===v.id?"selected":""}" data-id="${escapeHTML(v.id)}"><div class="voice-name"><span class="voice-symbol">${isK?(v.gender==="Female"?"♀":"♂"):"✦"}</span>
+${escapeHTML(v.name)}
+</div><div class="voice-info">${escapeHTML(v.language)} · ${escapeHTML(v.gender)}</div></div>
+`).join("");
+voiceList.querySelectorAll(".voice").forEach(card=>{
+card.addEventListener("click",()=>{
+const chosen=all.find(v=>v.id===card.dataset.id);
+if(isK)selectedKokoro=chosen;
+else selectedExpressive=chosen;
+renderVoices();
 });
-
+});
+}
+languageInput.addEventListener("change",()=>{
+selectedKokoro=null;
+renderVoices();
+});
 genderInput.addEventListener("change",renderVoices);
 $("voiceSearch").addEventListener("change",renderVoices);
-
 function combineInstructions(){
-  const emotion=$("emotion").value;
-  const extra=$("delivery").value.trim();
-  const language=languageInput.value;
-  const languageInstruction="Speak in "+language+".";
-
-  return [emotion,languageInstruction,extra].filter(Boolean).join(" ").slice(0,500);
+const emotion=$("emotion").value;
+const extra=$("delivery").value.trim();
+const language="Speak in "+languageInput.value+".";
+return [emotion,language,extra].filter(Boolean).join(" ").slice(0,500);
 }
-
 async function readError(response){
-  let data={};
-  try{data=await response.json();}catch(e){}
-  return data.details||data.error||data.message||("Request failed ("+response.status+").");
+let data={};
+try{data=await response.json();}catch(e){}
+return data.details||data.error||data.message||("Request failed ("+response.status+").");
 }
-
 async function generate(){
-  const text=scriptInput.value.trim();
-
-  if(!text){
-    showStatus("Please enter your script first.","error");
-    return;
-  }
-
-  const selected=engine==="kokoro"?selectedKokoro:selectedExpressive;
-
-  if(!selected){
-    showStatus("Please select a voice.","error");
-    return;
-  }
-
-  generateButton.disabled=true;
-  generateButton.textContent="Generating your voice...";
-  resultBox.style.display="none";
-
-  showStatus(
-    engine==="kokoro"
-      ?"Creating your Kokoro AI voice..."
-      :"Creating your expressive AI voice...",
-    "loading"
-  );
-
-  try{
-    const path=engine==="kokoro"
-      ?"v1/speech"
-      :"v1/expressive-speech";
-
-    const payload=engine==="kokoro"
-      ?{
-        text,
-        voice:selected.id,
-        speed:Number(speedInput.value)
-      }
-      :{
-        text,
-        voice:selected.id,
-        speed:Number(speedInput.value),
-        instructions:combineInstructions()
-      };
-
-    const response=await fetch(API+path,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(payload)
-    });
-
-    const contentType=response.headers.get("content-type")||"";
-
-    if(!response.ok||!contentType.includes("audio/")){
-      throw new Error(await readError(response));
-    }
-
-    const audioBlob=await response.blob();
-
-    if(!audioBlob.size){
-      throw new Error("The generated audio file is empty.");
-    }
-
-    currentAudioBlob=audioBlob;
-
-    if(audioURL)URL.revokeObjectURL(audioURL);
-
-    audioURL=URL.createObjectURL(audioBlob);
-    player.src=audioURL;
-    player.playbackRate=1;
-    player.volume=1;
-    exactAudioDuration=0;
-    stickyPlayer.classList.add("visible");
-    preciseDuration.textContent="Reading duration…";
-    stickyDuration.textContent="Reading duration…";
-    updateStickyPlayer();
-
-    pitchInput.value="0";
-    volumeInput.value="100";
-
-    $("pitchValue").textContent="0 semitones";
-    $("volumeValue").textContent="100%";
-
-    download.href=audioURL;
-    download.download="animora-"+engine+"-"+Date.now()+".mp3";
-
-    resultBox.style.display="block";
-
-    setupEditorForAudio(audioBlob);
-
-    showStatus("Your AI voice is ready! Saving to audio history…","success");
-
-    try{
-      await saveRecording({
-        blob:audioBlob,
-        engine,
-        voice:selected.name||selected.id,
-        voiceId:selected.id,
-        language:engine==="kokoro"?languageInput.value:"Expressive",
-        speed:Number(speedInput.value),
-        text,
-        createdAt:Date.now(),
-        mimeType:audioBlob.type||"audio/mpeg"
-      });
-
-      showStatus("Your AI voice is ready and saved to audio history!","success");
-
-    }catch(saveError){
-      console.error("Could not save recording:",saveError);
-      showStatus("Your AI voice is ready, but this browser could not save it to history. You can still download it now.","success");
-    }
-
-    player.play().catch(()=>{});
-
-  }catch(error){
-    showStatus(error.message||"Voice generation failed. Please try again.","error");
-
-  }finally{
-    generateButton.disabled=false;
-    generateButton.textContent=engine==="kokoro"
-      ?"✦ Generate AI Voice"
-      :"✦ Generate Expressive Voice";
-  }
+const text=scriptInput.value.trim();
+if(!text){
+showStatus("Please enter your script first.","error");
+return;
 }
-
+const selected=engine==="kokoro"?selectedKokoro:selectedExpressive;
+if(!selected){
+showStatus("Please select a voice.","error");
+return;
+}
+generateButton.disabled=true;
+generateButton.textContent="Generating your voice...";
+resultBox.style.display="none";
+showStatus(
+engine==="kokoro"
+?"Creating your Kokoro AI voice..."
+:"Creating your expressive AI voice...",
+"loading"
+);
+try{
+const path=engine==="kokoro"
+?"v1/speech"
+:"v1/expressive-speech";
+const payload=engine==="kokoro"
+?{
+text,
+voice:selected.id,
+speed:Number(speedInput.value)
+}
+:{
+text,
+voice:selected.id,
+speed:Number(speedInput.value),
+instructions:combineInstructions()
+};
+const response=await fetch(API+path,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+const contentType=response.headers.get("content-type")||"";
+if(!response.ok||!contentType.includes("audio/")){
+throw new Error(await readError(response));
+}
+const audioBlob=await response.blob();
+if(!audioBlob.size){
+throw new Error("The generated audio file is empty.");
+}
+currentAudioBlob=audioBlob;
+if(audioURL)URL.revokeObjectURL(audioURL);
+audioURL=URL.createObjectURL(audioBlob);
+player.src=audioURL;
+player.playbackRate=1;
+player.volume=1;
+exactAudioDuration=0;
+stickyPlayer.classList.add("visible");
+preciseDuration.textContent="Reading duration…";
+stickyDuration.textContent="Reading duration…";
+updateStickyPlayer();
+pitchInput.value="0";
+volumeInput.value="100";
+$("pitchValue").textContent="0 semitones";
+$("volumeValue").textContent="100%";
+download.href=audioURL;
+download.download="animora-"+engine+"-"+Date.now()+".mp3";
+resultBox.style.display="block";
+setupEditorForAudio(audioBlob);
+showStatus("Your AI voice is ready! Saving to audio history…","success");
+try{
+await saveRecording({
+blob:audioBlob,
+engine,
+voice:selected.name||selected.id,
+voiceId:selected.id,
+language:engine==="kokoro"?languageInput.value:"Expressive",
+speed:Number(speedInput.value),
+text,
+createdAt:Date.now(),
+mimeType:audioBlob.type||"audio/mpeg"
+});
+showStatus("Your AI voice is ready and saved to audio history!","success");
+}catch(saveError){
+console.error("Could not save recording:",saveError);
+showStatus("Your AI voice is ready, but this browser could not save it to history. You can still download it now.","success");
+}
+player.play().catch(()=>{});
+}catch(error){
+showStatus(error.message||"Voice generation failed. Please try again.","error");
+}finally{
+generateButton.disabled=false;
+generateButton.textContent=engine==="kokoro"
+?"✦ Generate AI Voice"
+:"✦ Generate Expressive Voice";
+}
+}
 generateButton.addEventListener("click",generate);
-
 /* V5 AUDIO CONTROLS */
-
 function pitchRate(){
-  return Math.pow(2,Number(pitchInput.value)/12);
+return Math.pow(2,Number(pitchInput.value)/12);
 }
-
 function updateAudioAdjustments(){
-  const semitones=Number(pitchInput.value);
-  const volume=Number(volumeInput.value);
-
-  $("pitchValue").textContent=(semitones>0?"+":"")+semitones+" semitones";
-  $("volumeValue").textContent=volume+"%";
-
-  player.playbackRate=pitchRate();
-  player.volume=Math.min(1,volume/100);
+const semitones=Number(pitchInput.value);
+const volume=Number(volumeInput.value);
+$("pitchValue").textContent=(semitones>0?"+":"")+semitones+" semitones";
+$("volumeValue").textContent=volume+"%";
+player.playbackRate=pitchRate();
+player.volume=Math.min(1,volume/100);
 }
-
 pitchInput.addEventListener("input",updateAudioAdjustments);
 volumeInput.addEventListener("input",updateAudioAdjustments);
-
 $("resetAudio").addEventListener("click",()=>{
-  pitchInput.value="0";
-  volumeInput.value="100";
-  updateAudioAdjustments();
+pitchInput.value="0";
+volumeInput.value="100";
+updateAudioAdjustments();
 });
-
 function audioBufferToWav(buffer){
-  const channels=buffer.numberOfChannels;
-  const sampleRate=buffer.sampleRate;
-  const frames=buffer.length;
-  const bytesPerSample=2;
-  const dataSize=frames*channels*bytesPerSample;
-
-  const output=new ArrayBuffer(44+dataSize);
-  const view=new DataView(output);
-
-  const writeString=(offset,str)=>{
-    for(let i=0;i<str.length;i++){
-      view.setUint8(offset+i,str.charCodeAt(i));
-    }
-  };
-
-  writeString(0,"RIFF");
-  view.setUint32(4,36+dataSize,true);
-  writeString(8,"WAVE");
-  writeString(12,"fmt ");
-  view.setUint32(16,16,true);
-  view.setUint16(20,1,true);
-  view.setUint16(22,channels,true);
-  view.setUint32(24,sampleRate,true);
-  view.setUint32(28,sampleRate*channels*bytesPerSample,true);
-  view.setUint16(32,channels*bytesPerSample,true);
-  view.setUint16(34,16,true);
-  writeString(36,"data");
-  view.setUint32(40,dataSize,true);
-
-  const channelData=Array.from(
-    {length:channels},
-    (_,i)=>buffer.getChannelData(i)
-  );
-
-  let offset=44;
-
-  for(let i=0;i<frames;i++){
-    for(let ch=0;ch<channels;ch++){
-      const sample=Math.max(-1,Math.min(1,channelData[ch][i]));
-
-      view.setInt16(
-        offset,
-        sample<0?sample*0x8000:sample*0x7FFF,
-        true
-      );
-
-      offset+=2;
-    }
-  }
-
-  return new Blob([output],{type:"audio/wav"});
+const channels=buffer.numberOfChannels;
+const sampleRate=buffer.sampleRate;
+const frames=buffer.length;
+const bytesPerSample=2;
+const dataSize=frames*channels*bytesPerSample;
+const output=new ArrayBuffer(44+dataSize);
+const view=new DataView(output);
+const writeString=(offset,str)=>{
+for(let i=0;i<str.length;i++){
+view.setUint8(offset+i,str.charCodeAt(i));
 }
-
+};
+writeString(0,"RIFF");
+view.setUint32(4,36+dataSize,true);
+writeString(8,"WAVE");
+writeString(12,"fmt ");
+view.setUint32(16,16,true);
+view.setUint16(20,1,true);
+view.setUint16(22,channels,true);
+view.setUint32(24,sampleRate,true);
+view.setUint32(28,sampleRate*channels*bytesPerSample,true);
+view.setUint16(32,channels*bytesPerSample,true);
+view.setUint16(34,16,true);
+writeString(36,"data");
+view.setUint32(40,dataSize,true);
+const channelData=Array.from(
+{length:channels},
+(_,i)=>buffer.getChannelData(i)
+);
+let offset=44;
+for(let i=0;i<frames;i++){
+for(let ch=0;ch<channels;ch++){
+const sample=Math.max(-1,Math.min(1,channelData[ch][i]));
+view.setInt16(
+offset,
+sample<0?sample*0x8000:sample*0x7FFF,
+true
+);
+offset+=2;
+}
+}
+return new Blob([output],{type:"audio/wav"});
+}
 /* V5 ADJUSTED AUDIO EXPORT */
-
 async function exportAdjustedAudio(){
-  if(!currentAudioBlob){
-    showStatus("Generate a voice before exporting adjusted audio.","error");
-    return;
-  }
-
-  const originalText=exportButton.textContent;
-  exportButton.disabled=true;
-  exportButton.textContent="Processing audio…";
-
-  try{
-    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-    const OfflineContextClass=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-
-    if(!AudioContextClass||!OfflineContextClass){
-      throw new Error("Audio processing is not supported by this browser.");
-    }
-
-    const decodeContext=new AudioContextClass();
-    let decoded;
-
-    try{
-      decoded=await decodeContext.decodeAudioData(await currentAudioBlob.arrayBuffer());
-    }finally{
-      if(decodeContext.close)decodeContext.close();
-    }
-
-    const rate=pitchRate();
-    const length=Math.max(1,Math.ceil(decoded.length/rate));
-
-    const offline=new OfflineContextClass(
-      decoded.numberOfChannels,
-      length,
-      decoded.sampleRate
-    );
-
-    const source=offline.createBufferSource();
-    const gain=offline.createGain();
-
-    source.buffer=decoded;
-    source.playbackRate.value=rate;
-    gain.gain.value=Number(volumeInput.value)/100;
-
-    source.connect(gain);
-    gain.connect(offline.destination);
-    source.start(0);
-
-    const rendered=await offline.startRendering();
-    const wavBlob=audioBufferToWav(rendered);
-    const url=URL.createObjectURL(wavBlob);
-
-    const a=document.createElement("a");
-    a.href=url;
-    a.download="animora-adjusted-"+Date.now()+".wav";
-
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-
-    showStatus("Adjusted audio exported successfully as a WAV file.","success");
-
-  }catch(error){
-    console.error(error);
-    showStatus(error.message||"Could not export adjusted audio. Try again on a supported browser.","error");
-
-  }finally{
-    exportButton.disabled=false;
-    exportButton.textContent=originalText;
-  }
+if(!currentAudioBlob){
+showStatus("Generate a voice before exporting adjusted audio.","error");
+return;
 }
-
+const originalText=exportButton.textContent;
+exportButton.disabled=true;
+exportButton.textContent="Processing audio…";
+try{
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+const OfflineContextClass=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+if(!AudioContextClass||!OfflineContextClass){
+throw new Error("Audio processing is not supported by this browser.");
+}
+const decodeContext=new AudioContextClass();
+let decoded;
+try{
+decoded=await decodeContext.decodeAudioData(await currentAudioBlob.arrayBuffer());
+}finally{
+if(decodeContext.close)decodeContext.close();
+}
+const rate=pitchRate();
+const length=Math.max(1,Math.ceil(decoded.length/rate));
+const offline=new OfflineContextClass(
+decoded.numberOfChannels,
+length,
+decoded.sampleRate
+);
+const source=offline.createBufferSource();
+const gain=offline.createGain();
+source.buffer=decoded;
+source.playbackRate.value=rate;
+gain.gain.value=Number(volumeInput.value)/100;
+source.connect(gain);
+gain.connect(offline.destination);
+source.start(0);
+const rendered=await offline.startRendering();
+const wavBlob=audioBufferToWav(rendered);
+const url=URL.createObjectURL(wavBlob);
+const a=document.createElement("a");
+a.href=url;
+a.download="animora-adjusted-"+Date.now()+".wav";
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),60000);
+showStatus("Adjusted audio exported successfully as a WAV file.","success");
+}catch(error){
+console.error(error);
+showStatus(error.message||"Could not export adjusted audio. Try again on a supported browser.","error");
+}finally{
+exportButton.disabled=false;
+exportButton.textContent=originalText;
+}
+}
 exportButton.addEventListener("click",exportAdjustedAudio);
-
 /* V6 AUDIO EDITOR */
-
 let editorDuration=0;
 let editorDecoded=null;
-
 function setupEditorForAudio(blob){
-  editorDuration=0;
-  editorDecoded=null;
-
-  $("exportStudio").disabled=false;
-  $("durationNote").textContent="Preparing audio duration…";
-
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-
-  if(!AudioContextClass){
-    $("durationNote").textContent="Audio editing is not supported by this browser.";
-    return;
-  }
-
-  const ctx=new AudioContextClass();
-
-  blob.arrayBuffer()
-    .then(data=>ctx.decodeAudioData(data))
-    .then(buffer=>{
-      editorDecoded=buffer;
-      editorDuration=buffer.duration;
-      exactAudioDuration=buffer.duration;
-      updateStickyPlayer();
-
-      const max=Math.max(0.1,editorDuration);
-      const start=$("trimStart");
-      const end=$("trimEnd");
-
-      start.min="0";
-      start.max=max.toFixed(2);
-      start.step="0.1";
-      start.value="0";
-
-      end.min="0.1";
-      end.max=max.toFixed(2);
-      end.step="0.1";
-      end.value=max.toFixed(2);
-
-      const fadeMax=Math.min(5,max/2);
-
-      ["fadeIn","fadeOut"].forEach(id=>{
-        $(id).max=fadeMax.toFixed(1);
-        $(id).value="0";
-      });
-
-      updateEditorLabels();
-
-      $("durationNote").textContent=
-        "Full audio length: "+editorDuration.toFixed(2)+" seconds.";
-      preciseDuration.textContent=formatPreciseTime(editorDuration);
-      stickyDuration.textContent=formatPreciseTime(editorDuration);
-      stickySeek.max=String(Math.max(editorDuration,0.01));
-    })
-    .catch(error=>{
-      $("durationNote").textContent=
-        "Could not read audio duration. Try generating the audio again.";
-      console.error(error);
-    })
-    .finally(()=>{
-      if(ctx.close)ctx.close();
-    });
+editorDuration=0;
+editorDecoded=null;
+$("exportStudio").disabled=false;
+$("durationNote").textContent="Preparing audio duration…";
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+if(!AudioContextClass){
+$("durationNote").textContent="Audio editing is not supported by this browser.";
+return;
 }
-
+const ctx=new AudioContextClass();
+blob.arrayBuffer()
+.then(data=>ctx.decodeAudioData(data))
+.then(buffer=>{
+editorDecoded=buffer;
+editorDuration=buffer.duration;
+exactAudioDuration=buffer.duration;
+updateStickyPlayer();
+const max=Math.max(0.1,editorDuration);
+const start=$("trimStart");
+const end=$("trimEnd");
+start.min="0";
+start.max=max.toFixed(2);
+start.step="0.1";
+start.value="0";
+end.min="0.1";
+end.max=max.toFixed(2);
+end.step="0.1";
+end.value=max.toFixed(2);
+const fadeMax=Math.min(5,max/2);
+["fadeIn","fadeOut"].forEach(id=>{
+$(id).max=fadeMax.toFixed(1);
+$(id).value="0";
+});
+updateEditorLabels();
+$("durationNote").textContent=
+"Full audio length: "+editorDuration.toFixed(2)+" seconds.";
+preciseDuration.textContent=formatPreciseTime(editorDuration);
+stickyDuration.textContent=formatPreciseTime(editorDuration);
+stickySeek.max=String(Math.max(editorDuration,0.01));
+})
+.catch(error=>{
+$("durationNote").textContent=
+"Could not read audio duration. Try generating the audio again.";
+console.error(error);
+})
+.finally(()=>{
+if(ctx.close)ctx.close();
+});
+}
 function updateEditorLabels(){
-  const start=Number($("trimStart").value);
-  const end=Number($("trimEnd").value);
-
-  $("trimStartValue").textContent=start.toFixed(1)+" s";
-  $("trimEndValue").textContent=end.toFixed(1)+" s";
-  $("fadeInValue").textContent=Number($("fadeIn").value).toFixed(1)+" s";
-  $("fadeOutValue").textContent=Number($("fadeOut").value).toFixed(1)+" s";
-
-  $("normalizeValue").textContent=
-    $("normalizeAudio").value==="on"?"On":"Off";
+const start=Number($("trimStart").value);
+const end=Number($("trimEnd").value);
+$("trimStartValue").textContent=start.toFixed(1)+" s";
+$("trimEndValue").textContent=end.toFixed(1)+" s";
+$("fadeInValue").textContent=Number($("fadeIn").value).toFixed(1)+" s";
+$("fadeOutValue").textContent=Number($("fadeOut").value).toFixed(1)+" s";
+$("normalizeValue").textContent=
+$("normalizeAudio").value==="on"?"On":"Off";
 }
-
 ["trimStart","trimEnd","fadeIn","fadeOut","normalizeAudio"].forEach(id=>{
-  $(id).addEventListener("input",()=>{
-    if(
-      id==="trimStart"&&
-      Number($("trimStart").value)>=Number($("trimEnd").value)
-    ){
-      $("trimEnd").value=Math.min(
-        editorDuration,
-        Number($("trimStart").value)+0.1
-      );
-    }
-
-    if(
-      id==="trimEnd"&&
-      Number($("trimEnd").value)<=Number($("trimStart").value)
-    ){
-      $("trimStart").value=Math.max(
-        0,
-        Number($("trimEnd").value)-0.1
-      );
-    }
-
-    updateEditorLabels();
-  });
+$(id).addEventListener("input",()=>{
+if(
+id==="trimStart"&&
+Number($("trimStart").value)>=Number($("trimEnd").value)
+){
+$("trimEnd").value=Math.min(
+editorDuration,
+Number($("trimStart").value)+0.1
+);
+}
+if(
+id==="trimEnd"&&
+Number($("trimEnd").value)<=Number($("trimStart").value)
+){
+$("trimStart").value=Math.max(
+0,
+Number($("trimEnd").value)-0.1
+);
+}
+updateEditorLabels();
 });
-
+});
 $("resetStudio").addEventListener("click",()=>{
-  $("trimStart").value="0";
-  $("trimEnd").value=editorDuration
-    ?editorDuration.toFixed(2)
-    :"1";
-
-  $("fadeIn").value="0";
-  $("fadeOut").value="0";
-  $("normalizeAudio").value="off";
-
-  pitchInput.value="0";
-  volumeInput.value="100";
-
-  updateAudioAdjustments();
-  updateEditorLabels();
-
-  $("editorStatus").textContent="Editor settings reset.";
+$("trimStart").value="0";
+$("trimEnd").value=editorDuration
+?editorDuration.toFixed(2)
+:"1";
+$("fadeIn").value="0";
+$("fadeOut").value="0";
+$("normalizeAudio").value="off";
+pitchInput.value="0";
+volumeInput.value="100";
+updateAudioAdjustments();
+updateEditorLabels();
+$("editorStatus").textContent="Editor settings reset.";
 });
-
 async function exportStudioAudio(){
-  if(!currentAudioBlob){
-    $("editorStatus").textContent="Generate a voice first.";
-    return;
-  }
-
-  const button=$("exportStudio");
-  const label=button.textContent;
-
-  button.disabled=true;
-  button.textContent="Processing…";
-  $("editorStatus").textContent="";
-
-  let ctx=null;
-
-  try{
-    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-    const OfflineContextClass=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-
-    if(!AudioContextClass||!OfflineContextClass){
-      throw new Error("Audio processing is not supported by this browser.");
-    }
-
-    ctx=new AudioContextClass();
-
-    const decoded=editorDecoded||
-      await ctx.decodeAudioData(await currentAudioBlob.arrayBuffer());
-
-    const start=Math.max(
-      0,
-      Math.min(decoded.duration,Number($("trimStart").value))
-    );
-
-    const end=Math.max(
-      start+0.05,
-      Math.min(decoded.duration,Number($("trimEnd").value))
-    );
-
-    if(end<=start||end-start<0.05){
-      throw new Error("Choose a valid trim range of at least 0.05 seconds.");
-    }
-
-    const rate=pitchRate();
-    const sourceDuration=end-start;
-    const renderDuration=sourceDuration/rate;
-
-    const frames=Math.max(
-      1,
-      Math.ceil(renderDuration*decoded.sampleRate)
-    );
-
-    const offline=new OfflineContextClass(
-      decoded.numberOfChannels,
-      frames,
-      decoded.sampleRate
-    );
-
-    const source=offline.createBufferSource();
-    const gain=offline.createGain();
-
-    source.buffer=decoded;
-    source.playbackRate.value=rate;
-
-    let gainValue=Number(volumeInput.value)/100;
-
-    /* PEAK NORMALIZATION */
-    if($("normalizeAudio").value==="on"){
-      let peak=0;
-
-      for(let ch=0;ch<decoded.numberOfChannels;ch++){
-        const data=decoded.getChannelData(ch);
-        const from=Math.floor(start*decoded.sampleRate);
-        const to=Math.min(
-          data.length,
-          Math.ceil(end*decoded.sampleRate)
-        );
-
-        for(let i=from;i<to;i++){
-          peak=Math.max(peak,Math.abs(data[i]));
-        }
-      }
-
-      if(peak>0){
-        gainValue*=Math.min(20,0.95/peak);
-      }
-    }
-
-    /* FADE EFFECTS */
-    const fadeIn=Math.min(
-      Number($("fadeIn").value),
-      renderDuration/2
-    );
-
-    const fadeOut=Math.min(
-      Number($("fadeOut").value),
-      renderDuration/2
-    );
-
-    const now=offline.currentTime;
-
-    gain.gain.setValueAtTime(
-      fadeIn>0?0:gainValue,
-      now
-    );
-
-    if(fadeIn>0){
-      gain.gain.linearRampToValueAtTime(
-        gainValue,
-        fadeIn
-      );
-    }
-
-    if(fadeOut>0){
-      const fadeStart=Math.max(
-        fadeIn,
-        renderDuration-fadeOut
-      );
-
-      gain.gain.setValueAtTime(gainValue,fadeStart);
-      gain.gain.linearRampToValueAtTime(0,renderDuration);
-    }
-
-    source.connect(gain);
-    gain.connect(offline.destination);
-
-    source.start(0,start,sourceDuration);
-
-    const rendered=await offline.startRendering();
-    const wavBlob=audioBufferToWav(rendered);
-    const url=URL.createObjectURL(wavBlob);
-
-    const a=document.createElement("a");
-    a.href=url;
-    a.download="animora-studio-edit-"+Date.now()+".wav";
-
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-
-    $("editorStatus").textContent="Edited WAV exported successfully.";
-
-  }catch(error){
-    console.error(error);
-    $("editorStatus").textContent=
-      error.message||"Could not export edited audio.";
-
-  }finally{
-    if(ctx&&ctx.close)ctx.close();
-
-    button.disabled=!currentAudioBlob;
-    button.textContent=label;
-  }
+if(!currentAudioBlob){
+$("editorStatus").textContent="Generate a voice first.";
+return;
 }
-
+const button=$("exportStudio");
+const label=button.textContent;
+button.disabled=true;
+button.textContent="Processing…";
+$("editorStatus").textContent="";
+let ctx=null;
+try{
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+const OfflineContextClass=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+if(!AudioContextClass||!OfflineContextClass){
+throw new Error("Audio processing is not supported by this browser.");
+}
+ctx=new AudioContextClass();
+const decoded=editorDecoded||
+await ctx.decodeAudioData(await currentAudioBlob.arrayBuffer());
+const start=Math.max(
+0,
+Math.min(decoded.duration,Number($("trimStart").value))
+);
+const end=Math.max(
+start+0.05,
+Math.min(decoded.duration,Number($("trimEnd").value))
+);
+if(end<=start||end-start<0.05){
+throw new Error("Choose a valid trim range of at least 0.05 seconds.");
+}
+const rate=pitchRate();
+const sourceDuration=end-start;
+const renderDuration=sourceDuration/rate;
+const frames=Math.max(
+1,
+Math.ceil(renderDuration*decoded.sampleRate)
+);
+const offline=new OfflineContextClass(
+decoded.numberOfChannels,
+frames,
+decoded.sampleRate
+);
+const source=offline.createBufferSource();
+const gain=offline.createGain();
+source.buffer=decoded;
+source.playbackRate.value=rate;
+let gainValue=Number(volumeInput.value)/100;
+if($("normalizeAudio").value==="on"){
+let peak=0;
+for(let ch=0;ch<decoded.numberOfChannels;ch++){
+const data=decoded.getChannelData(ch);
+const from=Math.floor(start*decoded.sampleRate);
+const to=Math.min(
+data.length,
+Math.ceil(end*decoded.sampleRate)
+);
+for(let i=from;i<to;i++){
+peak=Math.max(peak,Math.abs(data[i]));
+}
+}
+if(peak>0){
+gainValue*=Math.min(20,0.95/peak);
+}
+}
+const fadeIn=Math.min(
+Number($("fadeIn").value),
+renderDuration/2
+);
+const fadeOut=Math.min(
+Number($("fadeOut").value),
+renderDuration/2
+);
+const now=offline.currentTime;
+gain.gain.setValueAtTime(
+fadeIn>0?0:gainValue,
+now
+);
+if(fadeIn>0){
+gain.gain.linearRampToValueAtTime(
+gainValue,
+fadeIn
+);
+}
+if(fadeOut>0){
+const fadeStart=Math.max(
+fadeIn,
+renderDuration-fadeOut
+);
+gain.gain.setValueAtTime(gainValue,fadeStart);
+gain.gain.linearRampToValueAtTime(0,renderDuration);
+}
+source.connect(gain);
+gain.connect(offline.destination);
+source.start(0,start,sourceDuration);
+const rendered=await offline.startRendering();
+const wavBlob=audioBufferToWav(rendered);
+const url=URL.createObjectURL(wavBlob);
+const a=document.createElement("a");
+a.href=url;
+a.download="animora-studio-edit-"+Date.now()+".wav";
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),60000);
+$("editorStatus").textContent="Edited WAV exported successfully.";
+}catch(error){
+console.error(error);
+$("editorStatus").textContent=
+error.message||"Could not export edited audio.";
+}finally{
+if(ctx&&ctx.close)ctx.close();
+button.disabled=!currentAudioBlob;
+button.textContent=label;
+}
+}
 $("exportStudio").addEventListener("click",exportStudioAudio);
-
 /* AUDIO HISTORY */
-
 function openHistoryDB(){
-  return new Promise((resolve,reject)=>{
-    if(!("indexedDB" in window)){
-      reject(new Error("This browser does not support local recording storage."));
-      return;
-    }
-
-    const request=indexedDB.open(HISTORY_DB,1);
-
-    request.onupgradeneeded=()=>{
-      const db=request.result;
-
-      if(!db.objectStoreNames.contains(HISTORY_STORE)){
-        const store=db.createObjectStore(
-          HISTORY_STORE,
-          {keyPath:"id",autoIncrement:true}
-        );
-
-        store.createIndex("createdAt","createdAt",{unique:false});
-      }
-    };
-
-    request.onsuccess=()=>{
-      historyDB=request.result;
-      resolve(historyDB);
-    };
-
-    request.onerror=()=>{
-      reject(request.error||new Error("Could not open audio history."));
-    };
-  });
+return new Promise((resolve,reject)=>{
+if(!("indexedDB" in window)){
+reject(new Error("This browser does not support local recording storage."));
+return;
 }
-
+const request=indexedDB.open(HISTORY_DB,1);
+request.onupgradeneeded=()=>{
+const db=request.result;
+if(!db.objectStoreNames.contains(HISTORY_STORE)){
+const store=db.createObjectStore(
+HISTORY_STORE,
+{keyPath:"id",autoIncrement:true}
+);
+store.createIndex("createdAt","createdAt",{unique:false});
+}
+};
+request.onsuccess=()=>{
+historyDB=request.result;
+resolve(historyDB);
+};
+request.onerror=()=>{
+reject(request.error||new Error("Could not open audio history."));
+};
+});
+}
 function historyTransaction(mode,action){
-  return new Promise((resolve,reject)=>{
-    if(!historyDB){
-      reject(new Error("Audio history is not ready."));
-      return;
-    }
-
-    const tx=historyDB.transaction(HISTORY_STORE,mode);
-    const store=tx.objectStore(HISTORY_STORE);
-
-    let result;
-
-    try{
-      result=action(store);
-    }catch(error){
-      reject(error);
-      return;
-    }
-
-    tx.oncomplete=()=>{
-      resolve(result&&result.result!==undefined?result.result:result);
-    };
-
-    tx.onerror=()=>{
-      reject(tx.error||new Error("Audio history operation failed."));
-    };
-
-    tx.onabort=()=>{
-      reject(tx.error||new Error("Audio history operation was cancelled."));
-    };
-  });
+return new Promise((resolve,reject)=>{
+if(!historyDB){
+reject(new Error("Audio history is not ready."));
+return;
 }
-
+const tx=historyDB.transaction(HISTORY_STORE,mode);
+const store=tx.objectStore(HISTORY_STORE);
+let result;
+try{
+result=action(store);
+}catch(error){
+reject(error);
+return;
+}
+tx.oncomplete=()=>{
+resolve(result&&result.result!==undefined?result.result:result);
+};
+tx.onerror=()=>{
+reject(tx.error||new Error("Audio history operation failed."));
+};
+tx.onabort=()=>{
+reject(tx.error||new Error("Audio history operation was cancelled."));
+};
+});
+}
 async function saveRecording(recording){
-  await historyTransaction("readwrite",store=>store.add(recording));
-
-  const all=await getRecordings();
-
-  if(all.length>MAX_HISTORY){
-    const excess=all.slice(MAX_HISTORY);
-
-    for(const item of excess){
-      await historyTransaction("readwrite",store=>store.delete(item.id));
-    }
-  }
-
-  await renderHistory();
+await historyTransaction("readwrite",store=>store.add(recording));
+const all=await getRecordings();
+if(all.length>MAX_HISTORY){
+const excess=all.slice(MAX_HISTORY);
+for(const item of excess){
+await historyTransaction("readwrite",store=>store.delete(item.id));
 }
-
+}
+await renderHistory();
+}
 function getRecordings(){
-  return new Promise((resolve,reject)=>{
-    if(!historyDB){
-      reject(new Error("Audio history is not ready."));
-      return;
-    }
-
-    const tx=historyDB.transaction(HISTORY_STORE,"readonly");
-    const request=tx.objectStore(HISTORY_STORE).getAll();
-
-    request.onsuccess=()=>{
-      resolve(
-        (request.result||[]).sort(
-          (a,b)=>b.createdAt-a.createdAt
-        )
-      );
-    };
-
-    request.onerror=()=>{
-      reject(request.error||new Error("Could not load recordings."));
-    };
-  });
+return new Promise((resolve,reject)=>{
+if(!historyDB){
+reject(new Error("Audio history is not ready."));
+return;
 }
-
+const tx=historyDB.transaction(HISTORY_STORE,"readonly");
+const request=tx.objectStore(HISTORY_STORE).getAll();
+request.onsuccess=()=>{
+resolve(
+(request.result||[]).sort(
+(a,b)=>b.createdAt-a.createdAt
+)
+);
+};
+request.onerror=()=>{
+reject(request.error||new Error("Could not load recordings."));
+};
+});
+}
 function formatDate(timestamp){
-  try{
-    return new Date(timestamp).toLocaleString(
-      undefined,
-      {dateStyle:"medium",timeStyle:"short"}
-    );
-  }catch(e){
-    return new Date(timestamp).toLocaleString();
-  }
+try{
+return new Date(timestamp).toLocaleString(
+undefined,
+{dateStyle:"medium",timeStyle:"short"}
+);
+}catch(e){
+return new Date(timestamp).toLocaleString();
 }
-
+}
 async function renderHistory(){
-  const list=$("historyList");
-  const count=$("historyCount");
-  const clear=$("clearHistory");
-
-  try{
-    const recordings=await getRecordings();
-
-    count.textContent=recordings.length+
-      (recordings.length===1?" recording":" recordings");
-
-    clear.disabled=recordings.length===0;
-
-    if(!recordings.length){
-      list.innerHTML=
-        '<div class="empty-history">No recordings yet.<br>Your generated voices will appear here automatically.</div>';
-      return;
-    }
-
-    list.innerHTML=recordings.map(item=>{
-      const preview=(item.text||"").length>220
-        ?(item.text||"").slice(0,220)+"…"
-        :(item.text||"");
-
-      return `
-        <article class="history-item" data-history-id="${item.id}">
-          <div class="history-item-top">
-            <div>
-              <div class="history-title">${escapeHTML(item.voice||"AI Voice")}</div>
-              <div class="history-meta">
-                ${escapeHTML((item.engine||"kokoro").toUpperCase())}
-                · ${escapeHTML(item.language||"Unknown language")}
-                · ${Number(item.speed||1).toFixed(1)}× speed
-                <br>
-                ${escapeHTML(formatDate(item.createdAt))}
-              </div>
-            </div>
-          </div>
-
-          <div class="history-text">${escapeHTML(preview)}</div>
-
-          <audio controls preload="none" src="${URL.createObjectURL(item.blob)}"></audio>
-
-          <div class="history-buttons">
-            <button class="small-btn" type="button" data-action="download" data-id="${item.id}">↓ Download</button>
-            <button class="small-btn danger" type="button" data-action="delete" data-id="${item.id}">Delete</button>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    list.querySelectorAll("[data-action]").forEach(button=>{
-      button.addEventListener("click",()=>{
-        handleHistoryAction(
-          button.dataset.action,
-          Number(button.dataset.id)
-        );
-      });
-    });
-
-  }catch(error){
-    count.textContent="Unavailable";
-
-    list.innerHTML=
-      '<div class="empty-history">Could not load audio history in this browser. Your current generation and download features still work.</div>';
-
-    console.error(error);
-  }
+const list=$("historyList");
+const count=$("historyCount");
+const clear=$("clearHistory");
+try{
+const recordings=await getRecordings();
+count.textContent=recordings.length+
+(recordings.length===1?" recording":" recordings");
+clear.disabled=recordings.length===0;
+if(!recordings.length){
+list.innerHTML=
+'<div class="empty-history">No recordings yet.<br>Your generated voices will appear here automatically.</div>';
+return;
 }
-
+list.innerHTML=recordings.map(item=>{
+const preview=(item.text||"").length>220
+?(item.text||"").slice(0,220)+"…"
+:(item.text||"");
+return `
+<article class="history-item" data-history-id="${item.id}"><div class="history-item-top"><div><div class="history-title">${escapeHTML(item.voice||"AI Voice")}</div><div class="history-meta">
+${escapeHTML((item.engine||"kokoro").toUpperCase())}
+· ${escapeHTML(item.language||"Unknown language")}
+· ${Number(item.speed||1).toFixed(1)}× speed
+<br>
+${escapeHTML(formatDate(item.createdAt))}
+</div></div></div><div class="history-text">${escapeHTML(preview)}</div><audio controls preload="none" src="${URL.createObjectURL(item.blob)}"></audio><div class="history-buttons"><button class="small-btn" type="button" data-action="download" data-id="${item.id}">↓ Download</button><button class="small-btn danger" type="button" data-action="delete" data-id="${item.id}">Delete</button></div></article>
+`;
+}).join("");
+list.querySelectorAll("[data-action]").forEach(button=>{
+button.addEventListener("click",()=>{
+handleHistoryAction(
+button.dataset.action,
+Number(button.dataset.id)
+);
+});
+});
+}catch(error){
+count.textContent="Unavailable";
+list.innerHTML=
+'<div class="empty-history">Could not load audio history in this browser. Your current generation and download features still work.</div>';
+console.error(error);
+}
+}
 async function handleHistoryAction(action,id){
-  try{
-    const recordings=await getRecordings();
-    const item=recordings.find(recording=>recording.id===id);
-
-    if(!item)return;
-
-    if(action==="delete"){
-      await historyTransaction(
-        "readwrite",
-        store=>store.delete(id)
-      );
-
-      await renderHistory();
-
-    }else if(action==="download"){
-      const url=URL.createObjectURL(item.blob);
-
-      const a=document.createElement("a");
-      a.href=url;
-      a.download="animora-"+(item.engine||"voice")+"-"+id+".mp3";
-
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-
-      setTimeout(()=>URL.revokeObjectURL(url),30000);
-    }
-
-  }catch(error){
-    alert("Could not complete that history action. Please try again.");
-    console.error(error);
-  }
+try{
+const recordings=await getRecordings();
+const item=recordings.find(recording=>recording.id===id);
+if(!item)return;
+if(action==="delete"){
+await historyTransaction(
+"readwrite",
+store=>store.delete(id)
+);
+await renderHistory();
+}else if(action==="download"){
+const url=URL.createObjectURL(item.blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="animora-"+(item.engine||"voice")+"-"+id+".mp3";
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-
+}catch(error){
+alert("Could not complete that history action. Please try again.");
+console.error(error);
+}
+}
 $("clearHistory").addEventListener("click",async()=>{
-  const recordings=await getRecordings().catch(()=>[]);
-
-  if(!recordings.length)return;
-
-  if(!confirm(
-    "Delete all "+recordings.length+" saved recordings? This cannot be undone."
-  ))return;
-
-  try{
-    await historyTransaction(
-      "readwrite",
-      store=>store.clear()
-    );
-
-    await renderHistory();
-
-  }catch(error){
-    alert("Could not clear audio history. Please try again.");
-  }
-});
-
-/* INITIALIZE */
-
-openHistoryDB()
-  .then(renderHistory)
-  .catch(error=>{
-    $("historyCount").textContent="Unavailable";
-
-    $("historyList").innerHTML=
-      '<div class="empty-history">Audio history storage is unavailable in this browser. Voice generation will continue to work normally.</div>';
-
-    console.error(error);
-  });
-
-window.addEventListener("beforeunload",()=>{
-  if(audioURL)URL.revokeObjectURL(audioURL);
-});
-
-/* HIGHLIGHT CURRENT NAVIGATION SECTION */
-
-const navLinks=[...navMenu.querySelectorAll("a")];
-
-if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        navLinks.forEach(link=>{
-          link.style.background=
-            link.getAttribute("href")==="#"+entry.target.id
-              ?"#29213f"
-              :"";
-        });
-      }
-    });
-  },{
-    rootMargin:"-15% 0px -70% 0px"
-  });
-
-  document.querySelectorAll(
-    "#voiceGenerator,#voiceLibrary,#audioAdjustments,#audioStudio,#fadeControls,#normalizeControls,#historySection"
-  ).forEach(section=>observer.observe(section));
+const recordings=await getRecordings().catch(()=>[]);
+if(!recordings.length)return;
+if(!confirm(
+"Delete all "+recordings.length+" saved recordings? This cannot be undone."
+))return;
+try{
+await historyTransaction(
+"readwrite",
+store=>store.clear()
+);
+await renderHistory();
+}catch(error){
+alert("Could not clear audio history. Please try again.");
 }
-
+});
+openHistoryDB()
+.then(renderHistory)
+.catch(error=>{
+$("historyCount").textContent="Unavailable";
+$("historyList").innerHTML=
+'<div class="empty-history">Audio history storage is unavailable in this browser. Voice generation will continue to work normally.</div>';
+console.error(error);
+});
+window.addEventListener("beforeunload",()=>{
+if(audioURL)URL.revokeObjectURL(audioURL);
+});
+/* HIGHLIGHT CURRENT NAVIGATION SECTION */
+const navLinks=[...navMenu.querySelectorAll("a")];
+if("IntersectionObserver" in window){
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+navLinks.forEach(link=>{
+link.style.background=
+link.getAttribute("href")==="#"+entry.target.id
+?"#29213f"
+:"";
+});
+}
+});
+},{
+rootMargin:"-15% 0px -70% 0px"
+});
+document.querySelectorAll(
+"#voiceGenerator,#voiceLibrary,#voiceCloning,#audioAdjustments,#audioStudio,#fadeControls,#normalizeControls,#historySection"
+).forEach(section=>observer.observe(section));
+}
 loadKokoroVoices();
 loadExpressiveVoices();
-</script>
-</body>
-</html>
+/* V8 SARVAM VOICE CLONING */
+const cloneStoreKey="animoraSarvamClonedVoicesV1";
+const cloneAccessInput=$("cloneAccessCode");
+const cloneStatus=$("cloneStatus");
+const cloneVoiceSelect=$("savedCloneVoices");
+const clonePlayer=$("clonePlayer");
+const cloneDownload=$("cloneDownload");
+let cloneAudioUrl=null;
+function cloneMessage(message,type){
+cloneStatus.textContent=message;
+cloneStatus.className="status "+type;
+}
+function getSavedCloneVoices(){
+try{
+const parsed=JSON.parse(localStorage.getItem(cloneStoreKey)||"[]");
+return Array.isArray(parsed)?parsed:[];
+}catch(e){return [];}
+}
+function saveCloneVoices(list){
+localStorage.setItem(cloneStoreKey,JSON.stringify(list));
+renderCloneVoices();
+}
+function renderCloneVoices(){
+const list=getSavedCloneVoices();
+const previous=cloneVoiceSelect.value;
+cloneVoiceSelect.innerHTML=list.length
+?list.map(v=>`<option value="${escapeHTML(v.id)}">${escapeHTML(v.name)} · ${escapeHTML(v.language||"")}</option>`).join("")
+:'<option value="">No cloned voices saved yet</option>';
+if(list.some(v=>v.id===previous))cloneVoiceSelect.value=previous;
+}
+async function cloneApi(path,options={}){
+const code=cloneAccessInput.value.trim();
+if(!code)throw new Error("Enter your Animora private beta access code first.");
+const headers={...(options.headers||{}),"X-Animora-Clone-Code":code};
+const response=await fetch(API+path,{...options,headers});
+const type=response.headers.get("content-type")||"";
+if(!response.ok){
+let data={};
+try{data=await response.json();}catch(e){}
+throw new Error(data.details||data.error||data.message||`Request failed (${response.status}).`);
+}
+return {response,type};
+}
+$("createClone").addEventListener("click",async()=>{
+const name=$("cloneName").value.trim();
+const language=$("cloneLanguage").value;
+const file=$("cloneFile").files[0];
+if(!name){cloneMessage("Enter a name for this voice.","error");return;}
+if(!file){cloneMessage("Choose a voice recording first.","error");return;}
+if(file.size>50*1024*1024){cloneMessage("The recording must be 50 MB or smaller.","error");return;}
+if(!$("cloneConsent").checked){cloneMessage("Please confirm you own this voice or have permission to clone it.","error");return;}
+const button=$("createClone");
+button.disabled=true;button.textContent="Creating your cloned voice…";
+cloneMessage("Uploading your sample and creating your voice with Sarvam AI…","loading");
+try{
+const form=new FormData();
+form.append("name",name);
+form.append("language",language);
+form.append("file",file,file.name);
+const {response}=await cloneApi("v1/clone-voice",{method:"POST",body:form});
+const data=await response.json();
+if(!data.success||!data.voice?.id)throw new Error(data.error||"Sarvam did not return a voice ID.");
+const list=getSavedCloneVoices().filter(v=>v.id!==data.voice.id);
+list.unshift({id:data.voice.id,name:data.voice.name||name,language:data.voice.language||language,createdAt:Date.now()});
+saveCloneVoices(list);
+cloneVoiceSelect.value=data.voice.id;
+$("cloneFile").value="";
+cloneMessage("Your voice was created successfully and is ready to use.","success");
+}catch(error){cloneMessage(error.message||"Could not create your cloned voice.","error");}
+finally{button.disabled=false;button.textContent="✦ Create My Voice";}
+});
+$("cloneSpeed").addEventListener("input",()=>{
+$("cloneSpeedValue").textContent=Number($("cloneSpeed").value).toFixed(1)+"×";
+});
+$("generateCloneSpeech").addEventListener("click",async()=>{
+const voiceId=cloneVoiceSelect.value;
+const textValue=$("cloneText").value.trim();
+if(!voiceId){cloneMessage("Create or select a saved cloned voice first.","error");return;}
+if(!textValue){cloneMessage("Enter the text you want your cloned voice to speak.","error");return;}
+if(textValue.length>1000){cloneMessage("Maximum 1,000 characters per generation.","error");return;}
+const selected=getSavedCloneVoices().find(v=>v.id===voiceId);
+const button=$("generateCloneSpeech");
+button.disabled=true;button.textContent="Generating speech…";
+cloneMessage("Generating speech with your cloned voice…","loading");
+try{
+const {response,type}=await cloneApi("v1/cloned-speech",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({voice_id:voiceId,text:textValue,language_code:"",speed:Number($("cloneSpeed").value)})
+});
+if(!type.includes("audio/"))throw new Error("Sarvam returned an unexpected audio response.");
+const blob=await response.blob();
+if(!blob.size)throw new Error("The generated audio is empty.");
+if(cloneAudioUrl)URL.revokeObjectURL(cloneAudioUrl);
+cloneAudioUrl=URL.createObjectURL(blob);
+clonePlayer.src=cloneAudioUrl;
+clonePlayer.style.display="block";
+cloneDownload.href=cloneAudioUrl;
+cloneDownload.download="animora-"+(selected?.name||"cloned-voice").replace(/[^a-z0-9_-]/gi,"-")+"-"+Date.now()+".mp3";
+cloneDownload.style.display="block";
+cloneMessage("Your cloned speech is ready. You can play or download it below.","success");
+clonePlayer.play().catch(()=>{});
+}catch(error){cloneMessage(error.message||"Cloned speech generation failed.","error");}
+finally{button.disabled=false;button.textContent="▶ Generate cloned speech";}
+});
+$("deleteCloneVoice").addEventListener("click",async()=>{
+const voiceId=cloneVoiceSelect.value;
+if(!voiceId){cloneMessage("Select a cloned voice to delete.","error");return;}
+const selected=getSavedCloneVoices().find(v=>v.id===voiceId);
+if(!confirm(`Permanently delete “${selected?.name||"this voice"}” from your Sarvam workspace?`))return;
+const button=$("deleteCloneVoice");
+button.disabled=true;
+cloneMessage("Deleting cloned voice…","loading");
+try{
+await cloneApi("v1/delete-cloned-voice",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({voice_id:voiceId})
+});
+saveCloneVoices(getSavedCloneVoices().filter(v=>v.id!==voiceId));
+cloneMessage("The cloned voice was deleted from Sarvam and removed from this browser.","success");
+}catch(error){cloneMessage(error.message||"Could not delete the voice.","error");}
+finally{button.disabled=false;}
+});
+renderCloneVoices();</script></body></html>
