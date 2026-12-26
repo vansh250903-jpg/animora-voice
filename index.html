@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b12">
-<title>Animora Voice V6 — AI Voice Studio</title>
+<title>Animora Voice V7 — AI Voice Studio</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{--bg:#090b12;--panel:#111522;--panel2:#171c2c;--border:#252b3c;--text:#f5f6ff;--muted:#929bb1;--purple:#8b5cf6;--pink:#ec4899;--green:#39d99a}
@@ -63,6 +63,17 @@ input[type=range]{width:100%;accent-color:var(--purple)}
 .result{display:none;margin-top:20px;padding:17px;background:#0c101b;border:1px solid var(--border);border-radius:13px}
 .result h3{margin:0 0 13px;font-size:15px}
 audio{width:100%;height:42px}
+.audio-precise-time{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-top:7px}
+.audio-precise-time strong{color:#c4b5fd;font-variant-numeric:tabular-nums}
+.sticky-player{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));z-index:1000;display:none;align-items:center;gap:12px;padding:11px 13px;background:rgba(17,21,34,.97);border:1px solid #514078;border-radius:15px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(14px)}
+.sticky-player.visible{display:flex}
+.sticky-play{flex:0 0 42px;width:42px;height:42px;border:0;border-radius:50%;background:linear-gradient(135deg,#7852e9,#c14dd6);color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.sticky-track{min-width:0;flex:1}
+.sticky-track-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin-bottom:5px}
+.sticky-track-top strong{color:#e9e5ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sticky-seek{width:100%;margin:0;display:block}
+.sticky-label{font-size:11px;color:#c4b5fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+body{padding-bottom:90px}
 .download{display:block;text-align:center;margin-top:12px;padding:12px;background:#28203e;color:#d8caff;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px}
 .audio-controls{margin-top:16px;padding:14px;background:#111522;border:1px solid var(--border);border-radius:11px}
 .audio-control-row{margin:12px 0}
@@ -120,7 +131,7 @@ audio{width:100%;height:42px}
 </head>
 <body>
 <header>
-  <div class="logo">animora<span>.</span> <span class="badge" id="versionBadge">VOICE V6</span></div>
+  <div class="logo">animora<span>.</span> <span class="badge" id="versionBadge">VOICE V7</span></div>
   <div class="header-right">
     <span>AI Voice Studio</span>
     <div class="nav-wrap">
@@ -224,6 +235,10 @@ audio{width:100%;height:42px}
       <div class="result" id="result">
         <h3>🎧 Your generated audio</h3>
         <audio id="player" controls></audio>
+        <div class="audio-precise-time" aria-live="off">
+          <span>Exact duration</span>
+          <strong id="preciseDuration">0.00 s</strong>
+        </div>
 
         <div class="audio-controls" id="audioAdjustments">
           <h3 style="margin:0 0 8px;font-size:14px">🎚️ Audio adjustments</h3>
@@ -348,6 +363,18 @@ audio{width:100%;height:42px}
   <div class="footer">Powered by Animora Voice · AI speech generation</div>
 </main>
 
+<div class="sticky-player" id="stickyPlayer" aria-label="Persistent audio player">
+  <button class="sticky-play" id="stickyPlay" type="button" aria-label="Play audio">▶</button>
+  <div class="sticky-track">
+    <div class="sticky-label">Now playing · Animora Voice</div>
+    <div class="sticky-track-top">
+      <span id="stickyCurrent">0.00 s</span>
+      <strong id="stickyDuration">0.00 s</strong>
+    </div>
+    <input class="sticky-seek" id="stickySeek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek audio">
+  </div>
+</div>
+
 <script>
 const API = "https://animora-voice-api.pixelreign.workers.dev/";
 const $ = id => document.getElementById(id);
@@ -390,6 +417,12 @@ const generateButton=$("generate");
 const resultBox=$("result");
 const player=$("player");
 const download=$("download");
+const stickyPlayer=$("stickyPlayer");
+const stickyPlay=$("stickyPlay");
+const stickySeek=$("stickySeek");
+const stickyCurrent=$("stickyCurrent");
+const stickyDuration=$("stickyDuration");
+const preciseDuration=$("preciseDuration");
 const pitchInput=$("pitch");
 const volumeInput=$("volume");
 const exportButton=$("exportAudio");
@@ -401,6 +434,59 @@ let expressiveVoices=[];
 let selectedKokoro=null;
 let selectedExpressive=null;
 let audioURL=null;
+let exactAudioDuration=0;
+let isSeekingSticky=false;
+
+function formatPreciseTime(seconds){
+  if(!Number.isFinite(seconds)||seconds<0)return "0.00 s";
+  return seconds.toFixed(2)+" s";
+}
+
+function updateStickyPlayer(){
+  const duration=exactAudioDuration||player.duration||0;
+  const current=Number.isFinite(player.currentTime)?player.currentTime:0;
+
+  stickyCurrent.textContent=formatPreciseTime(current);
+  stickyDuration.textContent=formatPreciseTime(duration);
+  preciseDuration.textContent=formatPreciseTime(duration);
+
+  if(!isSeekingSticky){
+    stickySeek.max=String(Math.max(duration,0.01));
+    stickySeek.value=String(Math.min(current,duration||0));
+  }
+
+  const playing=!player.paused&&!player.ended;
+  stickyPlay.textContent=playing?"Ⅱ":"▶";
+  stickyPlay.setAttribute("aria-label",playing?"Pause audio":"Play audio");
+}
+
+stickyPlay.addEventListener("click",()=>{
+  if(!player.src)return;
+  if(player.paused)player.play().catch(()=>{});
+  else player.pause();
+});
+
+stickySeek.addEventListener("input",()=>{
+  isSeekingSticky=true;
+  stickyCurrent.textContent=formatPreciseTime(Number(stickySeek.value));
+});
+
+stickySeek.addEventListener("change",()=>{
+  if(Number.isFinite(player.duration)){
+    player.currentTime=Math.min(Number(stickySeek.value),player.duration);
+  }
+  isSeekingSticky=false;
+  updateStickyPlayer();
+});
+
+["loadedmetadata","durationchange","timeupdate","play","pause","ended","seeked"].forEach(eventName=>{
+  player.addEventListener(eventName,()=>{
+    if(Number.isFinite(player.duration)&&player.duration>0){
+      exactAudioDuration=player.duration;
+    }
+    updateStickyPlayer();
+  });
+});
 
 const HISTORY_DB="animoraVoiceHistory";
 const HISTORY_STORE="recordings";
@@ -451,7 +537,7 @@ function setEngine(next){
   $("kokoroSettings").classList.toggle("hidden",!isK);
   $("expressiveSettings").classList.toggle("hidden",isK);
 
-  $("versionBadge").textContent="VOICE V6";
+  $("versionBadge").textContent="VOICE V7";
 
   $("engineNote").textContent=isK
     ?"Kokoro V2 · 54-voice library · Standard natural speech."
@@ -661,6 +747,11 @@ async function generate(){
     player.src=audioURL;
     player.playbackRate=1;
     player.volume=1;
+    exactAudioDuration=0;
+    stickyPlayer.classList.add("visible");
+    preciseDuration.textContent="Reading duration…";
+    stickyDuration.textContent="Reading duration…";
+    updateStickyPlayer();
 
     pitchInput.value="0";
     volumeInput.value="100";
@@ -895,6 +986,8 @@ function setupEditorForAudio(blob){
     .then(buffer=>{
       editorDecoded=buffer;
       editorDuration=buffer.duration;
+      exactAudioDuration=buffer.duration;
+      updateStickyPlayer();
 
       const max=Math.max(0.1,editorDuration);
       const start=$("trimStart");
@@ -920,7 +1013,10 @@ function setupEditorForAudio(blob){
       updateEditorLabels();
 
       $("durationNote").textContent=
-        "Full audio length: "+max.toFixed(2)+" seconds.";
+        "Full audio length: "+editorDuration.toFixed(2)+" seconds.";
+      preciseDuration.textContent=formatPreciseTime(editorDuration);
+      stickyDuration.textContent=formatPreciseTime(editorDuration);
+      stickySeek.max=String(Math.max(editorDuration,0.01));
     })
     .catch(error=>{
       $("durationNote").textContent=
